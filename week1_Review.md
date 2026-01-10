@@ -8,4 +8,39 @@
     - software applications that filter traffic coming in and out of the host device
   - Network-based firewalls:
     - are hardware devices that filter traffic between networks
-  - ***"Next-Generation firewalls" are firewalls with more advanced and modern filtering capabilities***       
+  - ***"Next-Generation firewalls" are firewalls with more advanced and modern filtering capabilities***
+
+# Day 2:
+- RJ-45 Connecter: used for copper coiled Ethernet cable
+
+- Ethernet is a collection of network protocols and standards
+- Ethernet was originally defined in the IEEE 802.3 standard in 1983
+    - 10Base-T: 10 Mbps Speed: Ethernet: IEEE 802.3i
+    - 100Base-T: 100 Mbps speed: Fast Ethernet: IEEE 802.3u 
+    - 1000Base-T: 1 Gbps speed: Giga Ethernet: IEEE 802.3ab
+    - 10GBase-T: 10 Gbps speed: 10 gig Ethernet: IEEE 802.3an
+- UTP Cables: Unshielded twisted pairs
+  - Twisted pairs protect against EMI interference
+- A full-duplex connection allows both devices to send and receive data at the same time
+
+- Data transfer pins(on ethernet + fast ethernet)
+  - Router transfer on pins 1 and 2 /// Receive on 3 and 6
+  - End Devices transfer on 1 and 2 /// receive on 3 and 6
+  - firewall transfer on 1 and 2 /// receive on 3 and 6
+  - Switches transfer on 3 and 6 /// receive on 1 and 2
+- If connecting a non-switch with another non-switch, or a switch with a  switch, use crossover cables
+  - If not, use straight-through copper cables
+
+- Auto MDI-x allows a device to automatically adjust its pin pairs.
+
+- Fiber-Optics
+  - uses SFP(Small form factor pluggabe) connecter
+  - Single Mode
+    - Longer distance, more expensive, single angle of light beam
+  - Multi Mode
+    - up to 400 meters, less expensive, wider fiberglass core, and cheaper light transmitter, multi-angle of light beam
+  - Fiber-optics cable standards
+    - 1000Base-LX: 1 Gbps Speed: Ethernet: IEEE 802.3z (multimode: 550 M  or single-mode 5km) 
+    - 10G Base-SR: 10 Gbps Speed: Ethernet: IEEE 802.3ae (multimode: 400 M) 
+    - 10G Base-LR: 10 Gbps Speed: Ethernet: IEEE 802.3ae (single-mode 10km) 
+    - 10G Base-ER: 10 Gbps Speed: Ethernet: IEEE 802.3ae (single-mode 30km) 
