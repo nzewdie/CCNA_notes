@@ -1,0 +1,11 @@
+# Day 1:
+- Types of devices
+  - Catalyst 9200: Switch
+  - Isr 900: Router
+  - ASA 5500x: firewall
+- Firewalls
+  - Host-based firewalls:
+    - software applications that filter traffic coming in and out of the host device
+  - Network-based firewalls:
+    - are hardware devices that filter traffic between networks
+  - ***"Next-Generation firewalls" are firewalls with more advanced and modern filtering capabilities***       
