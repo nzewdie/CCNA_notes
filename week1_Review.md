@@ -1,4 +1,4 @@
-# Day 1:
+# Day 1: Network Devices
 - Types of devices
   - Catalyst 9200: Switch
   - Isr 900: Router
@@ -10,7 +10,7 @@
     - are hardware devices that filter traffic between networks
   - ***"Next-Generation firewalls" are firewalls with more advanced and modern filtering capabilities***
 
-# Day 2:
+# Day 2: Interfaces and Cables
 - RJ-45 Connecter: used for copper coiled Ethernet cable
 
 - Ethernet is a collection of network protocols and standards
@@ -44,3 +44,19 @@
     - 10G Base-SR: 10 Gbps Speed: Ethernet: IEEE 802.3ae (multimode: 400 M) 
     - 10G Base-LR: 10 Gbps Speed: Ethernet: IEEE 802.3ae (single-mode 10km) 
     - 10G Base-ER: 10 Gbps Speed: Ethernet: IEEE 802.3ae (single-mode 30km) 
+# Day 3: TCP/IP
+  - IEEE develop most of tech for local netwokrs
+    - Wifi: 802.11
+    - Ethernet: 802.2
+  - IETF : develops most of internet protocols.
+  - TCP/IP Model
+    - Applicaton Layer | Layer 5 or Layer 7: Create and internpret data Applicatoin // web browsing (HTTP/HTTPS),
+    - Transport Layer | Layer 4: Port Numbers UDP vs TCP// Web browser: port 80
+    - Internet/Network Layer | Layer 3: IP address and routing ICMP // 192.168.1.0
+    - Local Network/Data Link Layer | Layer 2: Mac Address // 00:1A:2B:3C:4D:5E)
+    - Physical Layer | Layer 1: Cables and NIC //Ethernet Cable: electrical signals.
+  - Protcol Data Unit
+    - Layer 4 + Data = Segmant/datagram or L4PDU
+    - Layer 3 + Segmant = packet or L3PDU
+    - Layer 2 Headder and trailer  + Packet = Frame or L2PDU
+    - Packet = all data before adding header// Frame's Payload = packet
