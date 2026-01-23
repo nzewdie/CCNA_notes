@@ -79,6 +79,7 @@
       - <cr> : no further commands
       - exit: exit current mode or exit cli
       - #no "COMMMAND" : cancel command
+      - #do "EXEX COMMAND": allows exec mode commands to be run
      
 
 
