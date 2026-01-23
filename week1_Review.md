@@ -60,3 +60,57 @@
     - Layer 3 + Segmant = packet or L3PDU
     - Layer 2 Headder and trailer  + Packet = Frame or L2PDU
     - Packet = all data before adding header// Frame's Payload = packet
+    - 
+# Day 4: Intro to CLI
+  - Command Line Interface
+    - CLI > GUI(Grapic User interface) for network engeniers
+    - To access the CLI
+      - You need a rollover cable
+      - Need a Terminal Emulator (PuTTY)
+        - Serial Configureation CISCO Defaults
+        - Speed(baud): 9600
+        - Data bits: 8
+        - Stop bits: 1
+        - Parity(Error check): None
+        - Flow control: None
+    - CLI Cheat sheet
+      - ? : list of commands
+      - Shortend words can apply : en = Enable // Conf t = configure terminal
+      - <cr> : no further commands
+      - exit: exit current mode or exit cli
+      - #no "COMMMAND" : cancel command
+     
+
+
+
+    - User EXEC Mode(user mode = router>):
+      - How to: Router> 
+      - very limited , Can look at things but cant change any configs
+        
+    - Privileged EXEC Mode(router#):
+      - How to access : Router>Enable
+      - Complete access to view the deviese config + restart the device, etc.
+      - Cannot change the configurations, but can change time, save files, etc.
+        
+    - Global Configuration Mode( Router(config)# ):
+      - How to (in priv exec mode) : Router# conf t
+      - change the configurations
+      - password commands
+        - #enable password "PASSWORD" : not enncrypted
+          - #service password-encryption : 7 encrypts the ***enable password(s)*** when looking at config file: not very secure
+        - #enable secret "password": 5 Better password encryptoin enables MD5. dont need to
+          -***enable secret will always take precidents over enable password. if asked for password, enter enable secret password*** 
+     
+      - Two seprate config
+        - #show running-config = the current active config file
+        - #show startup-config = the config file that will be loaded upon restart of  device
+
+
+      - #run : executes a privileged-exec level command from global config mode
+     
+      - #write / #write memory / #copy runnig-conf startup-conf = saves confg
+
+
+
+
+
