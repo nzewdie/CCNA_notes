@@ -172,5 +172,6 @@
      - ARP Table: cmnd = [ arp -a]
        - Connects IP addresses to MAC adressess 
 
-   - Ping Sends ICMP Echo request and recives ICMP Echo Reply bytes.   
+   - Ping Sends ICMP Echo request and recives ICMP Echo Reply bytes.
+
   
