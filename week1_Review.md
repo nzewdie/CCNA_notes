@@ -10,7 +10,7 @@
     - are hardware devices that filter traffic between networks
   - ***"Next-Generation firewalls" are firewalls with more advanced and modern filtering capabilities***
 
-# Day 2: Interfaces and Cables
+# Day 2: Interfaces and Cables (basically explains layer 1 [Physical Layer])
 - RJ-45 Connecter: used for copper coiled Ethernet cable
 
 - Ethernet is a collection of network protocols and standards
@@ -21,6 +21,7 @@
     - 10GBase-T: 10 Gbps speed: 10 gig Ethernet: IEEE 802.3an
 - UTP Cables: Unshielded twisted pairs
   - Twisted pairs protect against EMI interference
+  - Does ***NOT*** support distances over 100 meters.
 - A full-duplex connection allows both devices to send and receive data at the same time
 
 - Data transfer pins(on ethernet + fast ethernet)
@@ -113,5 +114,63 @@
 
 
 
+# Day 5: Ethernet LAN Switching (Pt.1)
+  - Switches operate at layer 2 (Data Link)
+  - Ethernet Frame **26 bytes**
+    - Ethernet Header
+      - Preamble & SFD(Start frame delimiter)
+        - Preamble **7 Bytes long** 
+          -  allows devices to synchrionize their reciver clocks
+        - SFD  **1 byte**
+          - marks the end of the preamble, and the begining of the rest of the frame
+      - Destination & source **6 bytes EACH** 
+        - Indicate the devices sending an recivg the frame
+        - consists of MAC addresses 
+      - Type/length field **2 bytes**
+        - a value in this feild of 1500 of less = the lengh of the packet in bytes
+        - a value in this field **Greater** than 1536 = TYPE of packets ( IPV4 or IPV6)
+          - IPv4 = 0x0800 [2048 in decimal] / IPv6 = 0x86DD [34525 in decimal]
+    - Ethernet Trailer
+      - FCS (Frame Check Sequece ) **4 Bytes**
+        - Detects corrupted data by running a 'CRC' algorithm over the recieved data
+          - CRC = 'cyclic redundancy Check'
+  - MAC Address **6 bytes**
+    - first 3 bytes are the OUI(organizationallly unique identifier)
+    - last 3 bytes are unique to the device iteslf
+    - Hexadecimal in order
+      - 0,1,2,3,4,5,6,7,8,9,A(10),B(11),C(12),D(13),E(14),F(15)
+      - example, 16 = 10[hexadecimal] /// 26 = 1A[hex]
+  - MAC Address Table
+    - dynamiclay filles mac address table by gathering source mac address of the frame.
+      - MAC address asigns MAC address to the source interface
+      - the source interface is not going to be the same for a lan with multiple switches 
+    - Unicast frame = sends frame to one singualr target
+    - Unkown unicast frame = frame where switch does not have entry for destinathion in table -> leads to flooding
+    - Known unicast frame = knows where destination is.
+    - In Cisco swithces, after 5 min of inactivity, dynamic mac address table gets cleareed
+    - to clear MAC adress manualy : # clear mac address-table dynamic
+      - to clear only 1 MAC address manually: # clear mac address-table dynamic address (mac-address)
+      - to clear all mac address from an interface manually: # clear mac address-table dynamic interface (inferface-id)
+    - Cisco MAC addresss table info
+      - includes : Vlan, MAC address, Type(dynamic/static), Ports(interface)
+# Day 6: Ethernet LAN switching (pt.2)
+  - The preamble + SFD usually not consided part of the ethernet header
+    - so size of ehternet header + trailer is 18 bytes not 36 bytes
+  - Minimum size for an thernet frame is 64 bytes
+    - minimm payload size is 46 bytes
+      - if less than 46 bytes, padding bytes (0000) will be added
 
 
+   - ARP : Address resolutin protocol
+       - ARP is used to iscover the layer 2 address(MAC) of a known layer 3 address(IP)
+     - Consist of 2 messages :
+       - ARP Request
+         - Is a broadcast(flood) - sent to all hosts on the network
+         - Set the dst MAC : FFFF.FFFF.FFFF
+       - ARP Reply
+         - is unicast - sent only to one host (host that sent the request)
+     - ARP Table: cmnd = [ arp -a]
+       - Connects IP addresses to MAC adressess 
+
+   - Ping Sends ICMP Echo request and recives ICMP Echo Reply bytes.   
+  
