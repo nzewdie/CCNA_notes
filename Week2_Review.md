@@ -16,6 +16,8 @@
      - Network address: Host porttion all "0"s: ex =  192.168.1.0/24   ->  192.168.1.0 can not be used /// also  192.168.0.0/16  192.168.0.0 can not be used 
      - Broadcast Adderes: Host portion all "1"s: ex  192.168.1.0/24 - >  192.168.1.255 can not be used /// also 192.168.0.0/16  192.168.255.255 can not be used
      - Maximum number of usable host formula : **(2^n) - 2** ( n= number of host bits)
+    
+### cli cmds IPv4 addressing
    - #Show ip interface brief
      - shows the interfaces and the ip-addresses attached to them.
      - status column:  represent Layer 1 status = such as interfaces shutdown, cable attached
@@ -25,4 +27,15 @@
    - To set ip address :
      - cmd =  (config-if)#ip address [ip address] [subnet] // ex R1(config-if)#ip address 10.255.255.254 255.0.0.0
    - To enable interface :
-     - cmd = (config-if)#no shutdown  
+     - cmd = (config-if)#no shutdown
+   - To see inferface's details
+     - #show interfaces {optionaly : [interface]}
+     - #show interfaces descripton
+   - To set description :
+     - cmd = (config-if)#descriton [descrtiopion]
+
+    
+
+
+
+
