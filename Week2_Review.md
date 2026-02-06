@@ -17,7 +17,7 @@
      - Broadcast Adderes: Host portion all "1"s: ex  192.168.1.0/24 - >  192.168.1.255 can not be used /// also 192.168.0.0/16  192.168.255.255 can not be used
      - Maximum number of usable host formula : **(2^n) - 2** ( n= number of host bits)
     
-### cli cmds IPv4 addressing
+### CLI cmds IPv4 addressing
    - #Show ip interface brief
      - shows the interfaces and the ip-addresses attached to them.
      - status column:  represent Layer 1 status = such as interfaces shutdown, cable attached
@@ -33,6 +33,7 @@
      - #show interfaces descripton
    - To set description :
      - cmd = (config-if)#descriton [descrtiopion]
+   - 
 
     
 
