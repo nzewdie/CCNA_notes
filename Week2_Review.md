@@ -83,7 +83,94 @@
   - (config-if)#duplex [full / half/ auto]
     - to configure duplex of intreface
   - (config-if)#interface range [first interface] - [last interface #] //// ex :  SW1(config-if)#interface range f0/5 - 12 //// also for non-consecutive:  SW1(config-if)#interface range f0/5 - 6, f0/9 -12 
-    - to configure mulitiple interfaces at once. 
+    - to configure mulitiple interfaces at once.
+   
+# Day 10 IPv4 Header
+  - Version Field **4 bits**
+    - identifies the version of IP used
+      - IPv4 = 4 (0100)
+      - IPv6 = 6 (0110)
+  - Internet Header Length (IHL) **4bits**
+    - Due to the option filed vareing in size, the IHL is neccesassy to indicatre the total length
+      - Options feild is rarily used
+    - Identifies the length of the header in 4-byte increments
+      - value of 5 = 5 * 4-bytes = 20 bytes
+    - min value is 5 (20 bytes) [empty options feild]
+    - Max value is 15 ( 60 bytes)  [max value becase "1 1 1 1" = 15 in binary]
+  - Differentiated services code point (DSCP) Feild **6 bits**
+    -  usesd for Qos (Quality of service)
+    -  used to prioritize delay-sensitive data (streaming voice, video, etc).
+      - used to identify which traffic should be prioritized
+  - Explicit Congestoin Notificatoin (ECN) field **2 bits**
+    - Provides end to end notification of network congestion without dropping packets.
+    - optional feature that requires both endpoints and the infrastructure to support it
+  - Total Length feild **16 bits**
+    - indicates the total length of the packet ( L3 header + L4 segment)
+    - Mesured in bytes
+    - Min value of 20 (= IPv4 header with no encapsulated data)
+    - Maximum value of 65,535( maximum 16-bit value = 16 '1's)
+  - Identificatoin field **16 bits**
+    - if a packet is fragmented due to being too large, this field is used to identify which packet the fragment belongs to.
+    - all fragemtns of the same pakcet will have thier own IPv4 header with the same value in this feild
+      - packets are fragmented if larger than the MTU ( Maximum Transmission Unit) [usualy 1500 bytes = maximum size of an Ethernet frame]
+      - fragments are reassembled by the receiving host
+  - Flags field **3 bits**
+    - used to control/identify fragements
+    - Bit 0: Reserved, always set to 0
+    - Bit 1: Don't Fragment(DF bit), used to indicate a packet that should not be fragmented
+    - Bit 2: More fragemtns(MF bit), set to 1 if there are more fragements in the packet, set to 0 for the last fragement
+      - unfragemtned packets will always have their MF bit set to 0
+  - Fragment Offset field **13 bits**
+    - Used to indicate the position of the fragment within the original, unfragmented Ip packet
+    - Allows fragemented packetes to be reassembled even if the fragemntns arrive out of order.
+  - Time to Live field **8 bits**
+    - A router will drop a packet with a TTL of 0
+    - Recommended default TTL is 64 
+    - Used to prevent infinite loops
+    - In practice, indicates a 'hop count': each time the packet arrives at a router, the router decreses the TTl by 1
+      - originally designed to indicate the packet's maximum lifetime in seconds
+  - Protocol field **8 bits**
+    - indicates the protocol of the encapsulated L4PDU
+      - TCP = value of 6
+      - UDP = 17
+      - ICMP = 1
+      - OSPF(dynamic routing) 89
+  - Header Checksum Field **16 bits**
+    - a calculated checksum used to check for error **only in the IPv4 header**
+      - Ip relies on the encapsulated protocol to detect errors in the encapsulated data
+      - Both TCP and UDP have thier own checksum fields to detect erros in teh encapsulated data 
+    - when a router receives a packet, it calculates the checksum of the header and compares it to the one in this feild.
+      - if they dont match, router drops packet
+  - Source/Destinaion IP address fields **32 bits each [64 bits total]**
+    - Source IP address = IPv4 address of the sender of the packet
+    - Destination IP address = IPv4 address of teh intended recived of the packet
+  - Optoins fields **0-320**
+    - Rarely used
+    - if the IHL is greater than 5, it means that an options is present     
+
+
+
+
+
+
+
+
+         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     
 
