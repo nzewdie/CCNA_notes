@@ -156,7 +156,7 @@
 # Day 6: Ethernet LAN switching (pt.2)
   - The preamble + SFD usually not consided part of the ethernet header
     - so size of ehternet header + trailer is 18 bytes not 36 bytes
-  - Minimum size for an thernet frame is 64 bytes
+  - **Minimum size for an ethernet frame is 64 bytes**
     - minimm payload size is 46 bytes
       - if less than 46 bytes, padding bytes (0000) will be added
 
