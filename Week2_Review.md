@@ -144,7 +144,7 @@
   - Source/Destinaion IP address fields **32 bits each [64 bits total]**
     - Source IP address = IPv4 address of the sender of the packet
     - Destination IP address = IPv4 address of teh intended recived of the packet
-  - Optoins fields **0-320**
+  - Optoins fields **0-320 bits**
     - Rarely used
     - if the IHL is greater than 5, it means that an options is present     
 
