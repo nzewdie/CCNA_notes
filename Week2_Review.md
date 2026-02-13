@@ -148,6 +148,50 @@
     - Rarely used
     - if the IHL is greater than 5, it means that an options is present     
 
+# Day 11 : Routing Fundamentals
+
+- Routing : is the proccess that routers use to determine the4 path that IP packetes should take over a netwok to reach their destinianion
+  - routers store routes to all known destination in a routing table and use the table to find the best route
+- Routing methods
+  - Dynamic Routing: routers use dynamic routing protoclols (ie. OSPF) to share routing info with each other automaticly and build thier routing tables
+  - Static Routing: A netowk engineer/ admin manually configures routes on the router
+- Route:
+  - A route tells the router : to send a pakcet to destinision x, yous should send the packet ot next-hop(the next router in teh path) Y.
+    - if the destination is directly conneceted to the router send, directly (Connected route)
+    - if the destinaion is the routers own IP, recive the packet. (Local route)
+- Routing table:
+   - When you configure an IP address on an interface and enablke it with no shutdown, 2 routes( per interface) will automaticllay be added to the routing table:
+     - Local and connected routes ( These are not dynamic or static routes; They are automaitic routes when interface is configured)
+- Route selection is based on the most specific matching route
+    -  ex. 192.168.1.1 -> 192.168.1.1/32 not 192.168.1.0/24
+- Routeres never flood packets like switches, they will just drop if they dont have a route that matches.
+- Default Gateway :
+  -  To send pakcets to a destination outside of thier local network, they(end hosts) must send the packets to their default gateway
+  -  a router in the home is usually the defualt gateway
+- default route:
+   -  it is a route to 0.0.0.0/0 = basicly all addressess / least specific route possible
+   -  often used to direct trafic to the internet.
+   
+
+### CMD :
+- #show ip route : to view routing table
+   -  Codes:
+      - L - Local : A route to the actual IP address configured on the interface. **(with a /32 netmast)**
+        - Usually means the router will recive the packet for itself 
+      - C - Connected : a route to the netwok that the interface is connected to ( with the actual netmask configured on the interface)
+        - basicly just what network it is connected to. Network part of an ip address ( 192.168.1.1 /24) = 192.168.1.0/24
+        - Means the router will not keep the packet for iteself, rather forward it through the interface
+      - S - Static : A route created by manual input
+      - S* - canidate default: defulat route to internet
+- (config)# ip route [ip address] [netmask] [next-hop]
+  - Used to set up an static route
+  - ex. R1(config)# ip route 192.168.4.0 255.255.255.0 192.168.13.3 -> sets the route for 192.168.4.0 to fist go through 192.168.13.3
+- (config)# ip route [ip-address] [netmask] [exit interface] { [next hop] optional}
+   - static route configureation with exit-interface
+- (config)# ip route 0.0.0.0 0.0.0.0 [default route gateway]
+   - to configure the default route to internet
+   - ex. R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.2
+
 
 
 
