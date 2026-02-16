@@ -1,0 +1,12 @@
+# Day 12: Life of a packet
+-  example: to send packet form pc1 in one lan to PC2 in a remote lan
+  - First: ARP (so that pc1 can find the default gatways mac address)
+    - ARP request: pc1 Src IP / default gatway(R1) dst ip/ broadcast dst Mac [ffff.ffff.ffff]/ pc1 src MAC
+    - ARP replay: R1 Src IP / PC1 dst ip/ UNICAST pc1 dst Mac/ R1 src MAC
+    - The switch will fill out the ARP table with the source MAC of each request/reply
+    - PC1 will encapsalate the frame with R1 dst MAC and PC1 src MAc
+  - Second: Decapsalate ethernet header - >ARP from R1 to R2 -> encapsalate with updated Mac addresses
+  - Third: Decapsalate ethernet header - >ARP from R2 to R4 -> encapsalate with updated Mac addresses
+  - Last : Decapsalate ethernet header - >ARP from R4 to PC2 -> encapsalate with updated Mac addresses
+- IP address does not change throught the processs. The original paket does not change, only the ethernet header
+- ARP request/reply only needed if they do not know the address.
