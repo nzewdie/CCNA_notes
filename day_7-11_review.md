@@ -5,7 +5,7 @@
   - Each 8 bits ( xxx.xxx.xxx.xxx = 4 octets) = 1 octet
   - IPv4 Address Classes
     -  Class : First Octet : Numeric range : Netmask : Prefix length
-      - A : 0xxxxxxx : 0-127 : 255.0.0.0 : /8 (basicly only 126) -> (127 is a Loopback address) (0 is also reserved) // Less networks but more addresses per network
+      - A : 0xxxxxxx : 0-127 (ie. 0.0.0.0 -> 127.255.255.225) : 255.0.0.0 : /8 (basicly only 126) -> (127 is a Loopback address) (0 is also reserved) // Less networks but more addresses per network
       - B : 10xxxxxx : 128-191 : 255.255.0.0 : /16
       - C : 110xxxxx : 192-223 :  255.255.255.0 : /24 -> Multicast Address /// More netwokrs but less address per network
       - D : 1111xxxx : 240-255 -> reserved ( Experemental)
