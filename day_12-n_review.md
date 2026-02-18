@@ -10,3 +10,36 @@
   - Last : Decapsalate ethernet header - >ARP from R4 to PC2 -> encapsalate with updated Mac addresses
 - IP address does not change throught the processs. The original paket does not change, only the ethernet header
 - ARP request/reply only needed if they do not know the address.
+# Day 13: Subnetting
+-  Subnetting was introduced due to the vast amount of wasted IP addressing because of the IPv4 address classes.
+-  The IETF inroduced CIDR to replace the classfull addressing system
+-  CIDR ( Classless Inter-Domain Routing)
+  - removes the requirements for classess to have only Class A = /8, class B = /16, class C=/24. Now /27 , /27,... are avalible.
+    - These smaller networks are called subnet
+  - Each subnet must have 2 ip addresss(.0 for network address and .255 for broadcast address) + n host addresses
+    - for Point-to-Point networks(router only connected to one router) /31 is allowed since there is technically no need for network address or broadcast address
+      - .0 can be one router , .1 can be the other
+  - Class C CIDR Notatoin ex.
+    - Dotted Decimal | CIDR Notation | networks avalible ( including net add and broad add)
+    - 255.255.255.128  | /25  | 256 - 128 = 128
+    - 255.255.255.192  | /26  | 256 - 192 = 64
+    - 255.255.255.224  | /27  | 256 - 224 = 32
+    - 255.255.255.240  | /28  | 256 - 240 = 16
+    - 255.255.255.248  | /29  | 256 - 248 = 8
+    - 255.255.255.252  | /30  | 256 - 252 = 4
+    - 255.255.255.254  | /31  | 256 - 254 = 2
+    - 255.255.255.255  | /32  | 256 - 255 = 1
+-  Number of subnet formula = 2^x (x= number of 'borrowed bits'). each octet (xxx.xxx.xxx.xxx) has 8 bits. so borrwing 1 bit is simmilar to borrwing xxx.xxx.xxx.0ooooooo (0 = borrwed bit) 
+  - ex. 2 ^1 = 2 subnets = /25(in a class C net) = .0 subnet and a .128 subnet
+- ***Quiz Question***
+  - What subnet does host 192.168.5.57 /27 belong?
+  - A )  last octet binary would look like in a /27  = . 0 0 1 | 1 1 0 0 1  ( "|" was placed where the borred bits are sperated) so if your change the host portion to 0's you would get
+    - A cont.) . 0 0 1 | 0 0 0 0 0 = which equals 32
+  - Final A) = 192.168.5.32 /27
+- ***Quiz Questio***
+  - What subnet does host 192.168.29.219 /29 belong?
+  - 128(1) + 64(1) =  192 + 32(0) + 16(1) =  208 + 8 (1) = 216 + 4(0) + 2(1) = 218 + 1(1) = 219
+  - A )  last octet binary would look like in a /27  = . 1 1 0 1 1 0 | 1 1 ( "|" was placed where the borred bits are sperated) so if your change the host portion to 0's you would get
+    - A cont.) . 1 1 0 1 1 0 | 0 0  = which equals 216
+  - Final A) = 192.168.29.216 /27 
+    
