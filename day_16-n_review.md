@@ -55,8 +55,8 @@
 - #show vlan  brief:
   - Shows VLANs , their name,  their status, and the ports that are connected to each vlan.
   - shows the access ports for each vlan, not trunk ports  
-- (config -if)#switchport mode access:
-  - Sets the interface(s) as an access port.
+- (config -if)#switchport mode [port type]{ex access ... or trunk}:
+  - Sets the interface(s) as an access/trunk port.
 - (config -if)#switchport access vlan [#]{ex 10}:
   - Assigns the vlan to the port. if VLAN # does not exist this will create it.
 - (config)#vlan [#]:
