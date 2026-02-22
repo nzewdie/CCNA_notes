@@ -27,9 +27,11 @@
   - it is rearely used, and is recommended thay you do not use it
     - One danger is: if you connect an old switch with a higher reviesoin number to your network(and has the same VTP domain name), all switches in teh domain will sync with the old VLAN database. Potentially making all host loose connection.
   - there are 3 VTP versions: 1,2,and 3
-  - Cisco switches operate in VTP server mode by default.   
+  - Cisco switches operate in VTP server mode by default.
+  - to reset a swtiche's VTP revisoin number to 0:
+    - change the VTP domain to an unused domain nume // or chage the switch to VTP  trasparent mode.    
 
-  - There are 3 VTP modes: server, client, and transparent.
+  - There are 3 VTP modes: server, client, and transparent. (ie.. vtp mode [ser/cli/transp]
     - Servers:
       - can add/modify/delete VLANs
       - store the VLAN database in non-volatile RAM(NVRAM).
