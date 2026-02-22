@@ -47,6 +47,28 @@
     - The switch interface is configured as a regular trunk
   - The router will behave as if frames arriving witha  certain VLAN tag have arrived on teh subinterface configured with eh VLAN tag.
   - The router will tag frames sent out of each subinterface with the VLAN tag configured on the subinterface.
+- Native VLAN on a router(ROAS)
+  - There are 2 methods to config a native VLAN on a router:
+    -  use the command : "encapsulation dot1q [vlan id] native
+    -  configure the ip address for the native VLAN on the routers physical interface( not the sub-interface) 
+
+
+- Layer 3 (Muliilayer) Switches:
+  - a multilayer switch is capable of both switching and routing.
+  - it is 'Layer 3 aware'
+  - you can assign ip addresses to its interfaces, like a router.
+  - you can create virtual interfaces for each VLAN, and assign IP addresses to those interfaces
+  - you can configure routes on it, just like a router
+  - it can be used for inter-VLAN routing
+- Inter-VLAN Routing via SVI
+  - SVIs(Switch Virtual Interfaces) are the virtual interfaces you can assign IP address to in a multilayer switch
+  - Configure each PC to use the SVI(NOT the router) as thier gateway address
+  - to send traffic to a diffrent subnets/VLANs, the PCs will send traffic to the switch, and the switch will route the traffic
+  - How to make sure SVI on switch is up/up
+    - The VLAN must exist on the switch
+    - The switch must have at least one access port in the VLAN in an up/up state, and/or one trunk port that allows the VLAN in an up/up
+    - The VLAN must not be shutdown
+    - The SVI must not be shutdwon(SVIs are disabled by default)  
 
 
  
@@ -89,4 +111,16 @@
 - (config-subif)#encapsulatoin dot1q [vlan]
   - sets the sub interface to the [vlan]. Set a VLAN tag.
 - (config-subif)# ip add [ip add] [mask]
-  - set ip and subnet mask   
+  - set ip and subnet mask
+- (config-subif)#encapsulation dot1q [vlan-id] native
+  - to configure the native VLAN on a router
+
+
+#### Inter-VLAN routing via SVI(Layer 3 switch):
+- (config)#ip routing
+  - This enables Layer 3 routing on the switch
+- (config-if)#no switchport
+  - This configures the interface as a 'routed port' ; Layer 3 port, not a Layer 2/switchport
+- (config)#interface vlan[vlanid] {ex. vlan10}
+  - to set/create a vlan interface.
+  - Then just assign the ip address( default gatway of vlan)   and subnet.( default gatway of vlan)   
