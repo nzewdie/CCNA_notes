@@ -1,0 +1,20 @@
+# Day 19: DTP/VTP:
+- DTP(Dynamic Trunking Protocol)
+  - DTP is a Cisco proprietray(ONLY on Cisco switches) protocol that allows Cisco switches to dynamicaly determine their interface status (access or trunk) without manual config
+  - DTP is enabled by default on all Cisco switch interfaces
+  - For security purposes, DTP shoudl be disabled on all switchports
+    - manual config is recommended :
+      - "switchport mode access" or "switchport mode trunk"
+  - Auto vs desirable:
+    - Dynamic desirable mode : will activley try to form a trunk with other cisco switches.
+      - Form a trunk if other swich is in : trunk mode , dynamic desirable mode, or dynamic auto mode
+      - Form a static access if other switch : access(static access) mode
+    - Dynamic auto mode: will NOT activly try to form a trunk, however it will form a trunk if other switch want to.
+      - Form a trunk if other swtich: sw mode trunk, sw mode dynamic desirable
+      - Form a static access if other sw: sw mode dynamcic auto, sw mode access
+  - If miss-match modes (static access vs trunk), this will lead to error and no netwok traffic
+  - DTP will not form a trunk with a router, pc, etc.
+  - Older switches are set to "swi mode dynamic desirable" by default, newer switches are set to "swi mode dynamic auto" by defualt.
+  - to disable DTP negotiation CMD: "switchport nonnegotiate"
+    - also configuring an access port with "swi mode acc" also disables DTP negotiatin
+  - 
