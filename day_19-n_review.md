@@ -17,4 +17,32 @@
   - Older switches are set to "swi mode dynamic desirable" by default, newer switches are set to "swi mode dynamic auto" by defualt.
   - to disable DTP negotiation CMD: "switchport nonnegotiate"
     - also configuring an access port with "swi mode acc" also disables DTP negotiatin
-  - 
+  - Switches that support both 802.1Q and ISL trunk encapsulatoins can use DTP to negotiate the encapsulation they will use.
+    - This negotiation is enabled by default CMD: "swi trunk encapsulation negotiate"
+    - ISL is favored over 802.1Q, so if both switches support ISL it will be selected.
+    - DTP frames areve sent in VLAN1 when usint ISL, or native VLAN when using 802.1Q
+- VTP(VLAN Trunking Protocol):
+  - VTP allows you to configure VLANs on a central VTP server switch, and other switches(VTP clients) will sunchronize their VLAN database to the server.
+  - it is designed for large netwokrs with many VLANs, so that you don't have to configure each VLAN on every switch
+  - it is rearely used, and is recommended thay you do not use it
+    - One danger is: if you connect an old switch with a higher reviesoin number to your network(and has the same VTP domain name), all switches in teh domain will sync with the old VLAN database. Potentially making all host loose connection.
+  - there are 3 VTP versions: 1,2,and 3
+  - Cisco switches operate in VTP server mode by default.   
+
+  - There are 3 VTP modes: server, client, and transparent.
+    - Servers:
+      - can add/modify/delete VLANs
+      - store the VLAN database in non-volatile RAM(NVRAM).
+      - will increase the reviseoin number every time a VLAN is add/mod/del
+      - will adveratise the latest verseon of the vlan databse on trunk interfaces
+        - and the VTP clients will synchorize their VLAN database to it
+      - VTP servsers also function as VTP clients
+    - Clients:
+      - CANNOT add/mod/delt VLANs
+      - Do not store the VLAN database in NVRAM(except in VTPv3)
+      - will sync their VLAN databse to there server with teh highest revisoin number in theri VTP domain
+      - will advertise their VLAN database, and forward VTP advertisments to other clinets over thier trunk ports.
+    - Transparent:
+      - does not participate in the VTP domain(does not sunc its VLAN database)
+      - maintains its own VLAN database in NVRAM. it can add/mod/del VLANs, but they wont be advertised to other switches
+      - Will forward VTP advertisements that are in the same domain as it.  
