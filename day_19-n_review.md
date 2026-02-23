@@ -47,4 +47,8 @@
     - Transparent:
       - does not participate in the VTP domain(does not sunc its VLAN database)
       - maintains its own VLAN database in NVRAM. it can add/mod/del VLANs, but they wont be advertised to other switches
-      - Will forward VTP advertisements that are in the same domain as it.  
+      - Will forward VTP advertisements that are in the same domain as it.
+     
+### CMD:
+- #show interface [int_id] switchport:
+  - to see admistative and operational mode of interface(trunking vs static access). 
