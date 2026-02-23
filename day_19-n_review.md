@@ -72,4 +72,34 @@
     - interfaces in a forwarding state behave normally.
     - interfaces in a blocking state only send or receive STP messages (Called DPDUs[Bridge Protocol Data Units])
   - By selecting witch pors are fowardin and which ports are bocking, stp creates a sing path to/from each point in the network. This prevents Layer 2 loops.
-  - 
+  - STP-enabled switches send/recive Hello BPDUs out of all interfaces, the default timmer is 2 seconds.
+    - if a switch recives a hello BPDU on an interface, it know s that interface is connected to another swtich(only switchs do BPDU)
+  - Switches use one filed in the STP BPDU, the ***Bridge ID*** filied , to elect a ***root bridge(bridge = ~ switch)*** for the network.
+    - Bridge ID ***8 bytes (64 bits)***
+      - Bridge Priority ***16 bits***
+        - bridge priority ***4 bits*** : can only change the value in units of 4096(default is 32768)
+        - Extended systems ID (VLAN ID) ***12 bits***: VLAN ID of Switch
+      - MAC Address ***48 bits*** : mac address of switch. if all swithces have same bride priority, lowest mac address is the root bridge 
+  - This switch with the lower Bridge ID becomes the root bridge
+  - ALL ports on the root bridge are put into a forwarding state(designated ports), and other switches in the topology must have a path to reach the root bridge.
+  - When a switch is powered on, it assumes it is the root bridge.
+    - it will only give up its position if it recieves a 'superior' BPDU(lower bridge ID).
+  - Once the topology has convered an all swithes agree on the root bridge, only the root bridge send BPDUs
+    - other switches in teh etwork will forward these BPDUs, but will not gernerate their own original BPDUs
+
+## STP Process (summary) ***STUDY TOPOLGY***
+1) One switch is elected as the root bridge. All ports on the root bridge are designeated ports(forwarding state). Root bridge slection:
+  - Lowest bridge ID 
+2) Each remaing switch will select ***ONE*** of its interfaces to be its ***root port***(forwarding state). Ports across from the root port are allways designated ports. Root port selection:
+  - Lowest Root Cost:
+    - Speed      :   STP Cost
+      - 10 Mpbps :   100
+      - 100 Mbps :   19
+      - 1 Gbps   :   4
+      - 10 Gbps  :   2
+    - root bridge ports have a cost of 0
+  - Lowest neighbor bridge ID
+  - Lowest neighbor port ID ( f0/1 vs f0/2 = f0/1 has a lower port ID)
+3) Each remaing collisoin domain will select ONE interface to be a designated port (forwarding state). The other port in the collion domain will be non-designated(blocking). Designated port selectin:
+  - interface on switch with lowest root cost
+  - interface on switch with lowest bridge ID
