@@ -51,4 +51,25 @@
      
 ### CMD:
 - #show interface [int_id] switchport:
-  - to see admistative and operational mode of interface(trunking vs static access). 
+  - to see admistative and operational mode of interface(trunking vs static access).
+
+# Day 20-21: Spanning Tree protocol(STP):
+- Network Redundancy:
+  - Redundancy is an essential part of network design.
+  - Modern etwokr s are expected to run 24/7/365. As much as possible, implement redundancy at every possible point in the network
+  - redundacy  is possible at router and switch level but on host level it variesy. PC have 1 NIC so can only be connectted to 1 switch, servers have mulitiple NICs so redundacy is possible
+- Broadcast Storms:
+  - Since Ethernet headers dont have a TTL(time-to-live) field, wrongly configured networks can cause broadcast frame sto loop around a network indefinifly.If enough of these looped broadcast accumiltes, this causes a broadcast storm.
+  - MAC address Flapping :
+    - since swtiches 'learn' mac addresses from the sourece mac of a frame, each time it recies the same soure on a diffrent interface, it will update the MAC address table.
+   
+
+- STP(Spanning Tree Protocol):
+  - Classing Spanning tree ptotocol = IEEE 802.1D
+    - Switches from ALL vendors run STP by default
+  - STP prevents Layer 2 loops by placing redundant ports in a blocking state, essentially disabling the interface
+  - These interfaces act as backups that can enter a forwarding state if any active(forward) interface faiils
+    - interfaces in a forwarding state behave normally.
+    - interfaces in a blocking state only send or receive STP messages (Called DPDUs[Bridge Protocol Data Units])
+  - By selecting witch pors are fowardin and which ports are bocking, stp creates a sing path to/from each point in the network. This prevents Layer 2 loops.
+  - 
