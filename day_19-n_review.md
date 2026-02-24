@@ -49,9 +49,7 @@
       - maintains its own VLAN database in NVRAM. it can add/mod/del VLANs, but they wont be advertised to other switches
       - Will forward VTP advertisements that are in the same domain as it.
      
-### CMD:
-- #show interface [int_id] switchport:
-  - to see admistative and operational mode of interface(trunking vs static access).
+
 
 # Day 20-21: Spanning Tree protocol(STP):
 - Network Redundancy:
@@ -103,3 +101,13 @@
 3) Each remaing collisoin domain will select ONE interface to be a designated port (forwarding state). The other port in the collion domain will be non-designated(blocking). Designated port selectin:
   - interface on switch with lowest root cost
   - interface on switch with lowest bridge ID
+
+
+
+
+
+## CMD:
+- #show interface [int_id] switchport:
+  - to see admistative and operational mode of interface(trunking vs static access).
+- #show spanning-tree
+  - to see spanning tree info on a switch.  
