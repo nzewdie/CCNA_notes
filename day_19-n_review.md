@@ -151,11 +151,11 @@
   - to see spanning tree info on a switch.
 - (config-if)#spanning-tree portfast: 
   - to set an interface into portfast mode
-  -  /// (config)# spanning-tree portfast defualt : to enable portfast on all access ports(not trunk ports)
--  (config-if)# spanning-tree bpduguard enable
+  - /// (config)# spanning-tree portfast defualt : to enable portfast on all access ports(not trunk ports)
+- (config-if)# spanning-tree bpduguard enable
   - to enable BPDU guard
   -  /// (config)# spanning-tree portfast bpduguard default : to enable BPDU guard on all portfast-enabled interfaces
--  (config)#spanning-tree mode ? {mst // pvst// rapid-pvst}
+- (config)#spanning-tree mode ? {mst // pvst// rapid-pvst}
   - set the spanning-tree mode
 - (config)#spanning-tree vlan [vlan_id] root primary:
   - makes this switch as the root bridge. sets the STP priority of the switch to 24576 or 4096 less than the lowest STP priority assigned to a switch. (lowest stp priority = root bridge)
