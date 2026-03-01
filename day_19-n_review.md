@@ -84,6 +84,44 @@
     - it will only give up its position if it recieves a 'superior' BPDU(lower bridge ID).
   - Once the topology has convered an all swithes agree on the root bridge, only the root bridge send BPDUs
     - other switches in teh etwork will forward these BPDUs, but will not gernerate their own original BPDUs
+   
+
+- Spanning Tree Port States:
+  -  Root/Designated ports remain stable in a Forwarding state (aslong as the net topology does not chage)
+    - Port in forwarding state operate as normal. Sends/recives BPDUs, Sends/recives normal traffic, learns MAC address ...etc.  
+  -  Non-Designated ports remain stable in a Blocking state(aslong as net topo does not change)
+    - Interfaces are effectivly disabeld to prevent loops
+    - Interfaces can not send/recive regular net traffic, learn MAC address. It will drop any regular traffic it recives
+    - Interface ***DO*** recive STP BPDUs, but do not forward STP BPDUs
+  -  Listening and Lerning are transitions states which are passed through when an interface is activeatd, or when a Blocking port must transition to a Forwarding state due to a change in the network topology.  
+    - Listening state (transitional):
+      - After the blocking state, interfaces with the Designated or Root role enter the Listening state.
+      - ***ONLY*** Designated or Root ports enter teh Listending state(non-desgnated are always Blocking)
+      - Listing state is 15 seconds long by dafult. Determined by the forward delay timer
+      - Interface in Listening state ***ONLY*** forwards/receives STP BPDUs
+      - Interfaces still do ***NOT*** send/recive regualr trafffic , or learn MAC address from regular traffic
+    - Learning State (transitional):
+      - After listeing state, a desegnated/root port will enter the learnign state.
+      - the learning state is 15 seconds logn by deffault. Also determined by the forward delay timer.
+      - Interfaces ***DOES*** ONLY sends/recives STP BPDUs, and learns MAC address from regular traffic that arrives on the interface
+      - Interfaces does ***NOT*** send/recive regualr traffic
+
+- Spanning Tree Timers:
+  - Hello: How long the root bridge sends hello BPDUs : default = 2 sec
+    - Only root switch cretes BPDUs and switches will only forward BPDUs on their designated ports ( ***not root ports***)
+  - Foward Delay: How long the switch will stay in the Listenign and learing states (each state is 15 sec= total 30 sec) : default 15 sec
+  - Max Age: How long an interface will wait to change the STP topology after ceasing to recive Hello BPDUs. The timer is reset every tiem a BPDU is recieved : 20 sec (10 * Hello)
+    - If max age timer gets to 0 (after 20 sec of not reciveding a Hello BPDU) it means there is an issue with root port and it should change its root port or find another solution.
+    - IF the switch selectest to change its non-designated port to becomne a designated or root port, it will transition from the blocing state -> listeing state(15sec) ->learing state(15sec), and then finaly the forwaridn state. It could take a total of 50 sec for a blocking interface to transintoin to a forwarding.
+   
+- Spannig Tree BPDU:
+  - Cisco's PVST+ Destination address = (01:00:0c:cc:cc:cd)
+
+- Spanning Tree Optional Features (STP Toolkit):
+  - Portfast : allows a port ot move immediately to the forwarding state, bypassing Listening and Learning.
+    - if used, it ***Must be enabled only on ports connected to end hosts***, if connected to another swich it could cause a layer 2 loop.
+  - BPDU Guard: if an interfaces with BPUD Guard enabled receives a BPDU from another  switch , the interface will be shut down to prevent loop from forming
+  - Ro       
 
 ## STP Process (summary) ***STUDY TOPOLGY***
 1) One switch is elected as the root bridge. All ports on the root bridge are designeated ports(forwarding state). Root bridge slection:
@@ -110,4 +148,21 @@
 - #show interface [int_id] switchport:
   - to see admistative and operational mode of interface(trunking vs static access).
 - #show spanning-tree
-  - to see spanning tree info on a switch.  
+  - to see spanning tree info on a switch.
+- (config-if)#spanning-tree portfast: 
+  - to set an interface into portfast mode
+  -  /// (config)# spanning-tree portfast defualt : to enable portfast on all access ports(not trunk ports)
+-  (config-if)# spanning-tree bpduguard enable
+  - to enable BPDU guard
+  -  /// (config)# spanning-tree portfast bpduguard default : to enable BPDU guard on all portfast-enabled interfaces
+-  (config)#spanning-tree mode ? {mst // pvst// rapid-pvst}
+  - set the spanning-tree mode
+- (config)#spanning-tree vlan [vlan_id] root primary:
+  - makes this switch as the root bridge. sets the STP priority of the switch to 24576 or 4096 less than the lowest STP priority assigned to a switch. (lowest stp priority = root bridge)
+- (config)#spanning-tree vlan [vlan_id] root secondary:
+  - makes this switch as the secondary root bridge. sets the STP priority of the switch to 28672 or 4096 less than the second lowest STP priority assigned to a switch. (lowest stp priority = root bridge)
+- (config)#spanning-tree vlan [vlan_id] priortiy [priority_vlaue]:
+  - sets the STP priorty. Incriments of 4096.
+- (config-if)#spanning-tree vlan [vlan_id] ? { cost [value] /// port-priority [value] }
+  - to set a cost and port priority of an interface in a specific vlan 
+  
