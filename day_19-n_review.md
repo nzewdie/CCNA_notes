@@ -117,11 +117,15 @@
 - Spannig Tree BPDU:
   - Cisco's PVST+ Destination address = (01:00:0c:cc:cc:cd)
 
+
 - Spanning Tree Optional Features (STP Toolkit):
-  - Portfast : allows a port ot move immediately to the forwarding state, bypassing Listening and Learning.
+  - Portfast : allows a port to move immediately to the forwarding state, bypassing Listening and Learning.
     - if used, it ***Must be enabled only on ports connected to end hosts***, if connected to another swich it could cause a layer 2 loop.
+    - Doing this can improve user performance because it limits the wait time (due to listeing and learing) [30 sec]
   - BPDU Guard: if an interfaces with BPUD Guard enabled receives a BPDU from another  switch , the interface will be shut down to prevent loop from forming
-  - Ro       
+  - BPDU filter
+  - Root Guard
+  - Loop Guard      
 
 ## STP Process (summary) ***STUDY TOPOLGY***
 1) One switch is elected as the root bridge. All ports on the root bridge are designeated ports(forwarding state). Root bridge slection:
@@ -154,7 +158,7 @@
   - /// (config)# spanning-tree portfast defualt : to enable portfast on all access ports(not trunk ports)
 - (config-if)# spanning-tree bpduguard enable
   - to enable BPDU guard
-  -  /// (config)# spanning-tree portfast bpduguard default : to enable BPDU guard on all portfast-enabled interfaces
+  -  /// (config)# spanning-tree portfast bpduguard default : to enable BPDU guard on all ***portfast-enabled*** interfaces
 - (config)#spanning-tree mode ? {mst // pvst// rapid-pvst}
   - set the spanning-tree mode
 - (config)#spanning-tree vlan [vlan_id] root primary:
@@ -164,5 +168,11 @@
 - (config)#spanning-tree vlan [vlan_id] priortiy [priority_vlaue]:
   - sets the STP priorty. Incriments of 4096.
 - (config-if)#spanning-tree vlan [vlan_id] ? { cost [value] /// port-priority [value] }
-  - to set a cost and port priority of an interface in a specific vlan 
+  - to set a cost and port priority of an interface in a specific vlan
+- #show spanning-tree interface [interface] detail:
+  - to see the interfaces spanning tree info (ie. portfast mode bpdu sent path cost...)
+- (config-if)#spanning-tree portfast disable:
+  - to disable portfast on a specific ports
+- (config-if)#spanning-tree portfast trunk :
+  - to enable portfast on a trunk port. ***Only needed when handling server vertualization or router on a stick ROS***    
   
