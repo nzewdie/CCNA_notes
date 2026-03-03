@@ -119,13 +119,30 @@
 
 
 - Spanning Tree Optional Features (STP Toolkit):
-  - Portfast : allows a port to move immediately to the forwarding state, bypassing Listening and Learning.
+  - Portfast :
+    - allows a port to move immediately to the forwarding state, bypassing Listening and Learning.
     - if used, it ***Must be enabled only on ports connected to end hosts***, if connected to another swich it could cause a layer 2 loop.
     - Doing this can improve user performance because it limits the wait time (due to listeing and learing) [30 sec]
-  - BPDU Guard: if an interfaces with BPUD Guard enabled receives a BPDU from another  switch , the interface will be shut down to prevent loop from forming
-  - BPDU filter
-  - Root Guard
-  - Loop Guard      
+  - BPDU Guard:
+    - if an interfaces with BPUD Guard enabled receives a BPDU from another  switch , the interface will be shut down to prevent loop from forming
+    - protects the STP topology by preventing unauthorized devices from becoming part of the network.
+      - if a BPDU Guard-enabled port recieves a BPDU it enters the error-disabled(err-disable) state. (a BPDU guard enabled port can still send BPDUs)
+        - To recover an errDisable port, you can shutdown and then noshutdown the port or use errdiable recovery cmd 
+  - BPDU filter:
+    - Stops a port from sending BPDUs or processing received BPDUs
+    - This helps reduce wasted bandwidth and processing paower (minimal), but more importanticly doesnt send out the LANs STP topolgy unnecsessaryly (security)
+    - Can be enabled localy(per-port [ not recommended]  // no send and ignore receved) or globally (all portfast ports [recommended] //no send but does ***not*** ignore recived).
+      - if gloably assigned BPDU filter is enabled, if port recieves a BPDU, PortFast and BPDU filter are disabled, becomes normal STP port
+      - spanning-tree portfast [edge] bpdufilter default 
+  - Root Guard:
+    - to prevent from accepting superior BPDus from switches outside of your control.
+    - this ensures that the root bridge remains in your LAN.
+    - Configure root guard to ports connected to swithces outside of your control. Cannot be configured globaly   
+  - Loop Guard :
+    - Protects the network from loops by blocking a port if it unexpectidly stops receiving BPDUs
+      - happes if a software bug preventig a switch from sending BPDUs or a hardware issue causing a unidirectional link.
+    - if a loop guard enabled port sotps reciving BPDUs, it enters the Broken(loop inconsistent state) [disabled STP port]. if it starts reciving BPDU, it auto re-enables
+    - ***Loop Guard and Root Guard are mutally exclusinve, the most recent configuratoin will override the older one.***      
 
 ## STP Process (summary) ***STUDY TOPOLGY***
 1) One switch is elected as the root bridge. All ports on the root bridge are designeated ports(forwarding state). Root bridge slection:
@@ -174,5 +191,12 @@
 - (config-if)#spanning-tree portfast disable:
   - to disable portfast on a specific ports
 - (config-if)#spanning-tree portfast trunk :
-  - to enable portfast on a trunk port. ***Only needed when handling server vertualization or router on a stick ROS***    
+  - to enable portfast on a trunk port. ***Only needed when handling server vertualization or router on a stick ROS***
+ 
+- (config)# errdisable recovery cause [cause {bpduguard}]:
+  - to enable errdisable recovery on a cause{bpduguard]
+- (config-if)#spanning-tree guard root :
+  - to enable root guard on a port
+- (config-if)#spanning-tree guard loop :
+  - to enable root guard on a port 
   
