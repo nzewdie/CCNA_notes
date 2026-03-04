@@ -226,7 +226,7 @@
 - #show spanning-tree
   - to see spanning tree info on a switch.
 - (config-if)#spanning-tree portfast: 
-  - to set an interface into portfast mode
+  - to set an interface into portfast mode. Also to set as edge link-type.
   - /// (config)# spanning-tree portfast defualt : to enable portfast on all access ports(not trunk ports)
 - (config-if)# spanning-tree bpduguard enable
   - to enable BPDU guard
@@ -253,5 +253,9 @@
 - (config-if)#spanning-tree guard root :
   - to enable root guard on a port
 - (config-if)#spanning-tree guard loop :
-  - to enable root guard on a port 
+  - to enable root guard on a port
+ 
+- (config-if)#spanning-tree link-type point-to-point :
+  - to manually config int conection as a point to point link
+-  
   
