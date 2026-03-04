@@ -163,6 +163,61 @@
 
 
 
+# Day 22: Rapid Spanning Tree Protcol:
+- Spanning tree versions:
+  - Industry standards(IEEE):
+    - Spanning Tree Protocol (802.1D):
+      - The orignal STP
+      - All VLANs share one STP instance, therefore cannot load balance
+    - Rapid Spanning Tree Protocol : RSTP(802.1w):
+      - much faster at converging/adapating to netwokrk changes than 802.1D
+      - still all VLANs share one STP instance
+      - The heart of teh protocol is a new bridge-bridge handshake mechanism, which allows ports to move difrecly to forwarding.
+    - Mulitple Spanning Tree Protocol (802.1s):
+      - uses modified RSTP mechanics.
+      - Can group muliple VLANs into differnet instances (ie. VLANs 1-5 in instance 1, VLANs 6-10 in instance 2) to prefom load balancing
+      - ***This is prefered for large networks***   
+  - Cisco Versions:
+    - per-VLAN Spanning Tree Plus (PVST+):
+      - Cisco's upgrade to 802.1D
+      - Each VLAN has its own STP instance. Thus can load balance by blocking diffrent ports in each VLAN
+    - Rapid per-VLAN spanning Tree plus(Rapid PVST+):
+      - Cisco's upgrade to 802.1w. Rapid With the PVSt+ capabilites
+      - ***This is prefered/used for regual networks***
+ 
+  - STP VS RSTP:
+    - For RSTP , The heart of the protocol is a new bridge-bridge handshake mechanism, which allows ports to move difrecly to forwarding.
+    - The port cost are also updated in RSTP, now includes 100 Gbps and 1 Tbps. ALso the cost of 10 Mbps went from 100 to 2,000,000.
+    - RSTP Port states :
+      - Discarded (disabled + blocking) : recive BPDU , no regulat traffic, no mac address learing , stable state
+      - Learing (listening + learing +) : send and recive BPDU, no regular traffic, yes mac address learing, transition state
+      - Forwarding : yes, yes, yes , stable
+    - UplinkFast, BackboneFast, and PortFast are built into RSTP
+      - to help blocking/discarding ports rapidly move to forwarding. 
+    - RSTP Port Roles :
+      - Root Port ( same as STP)
+      - desgnated ( same as STP)
+      - non-desgnated (split)
+        - alternate port :
+          - same as the blockign ports in STP
+          - functions as a bakup to the root port
+            - if root port fails, the swith can immediately move its best alternative port to forwarding (simmilare to STP feature UplinkFast) 
+        - backup port :
+          - a discarding port that recives a superior BPDU from another interface on the sme switch
+          - This only happens whn two interfaces are connected to the same collison domain (hub)
+          - function as a backup for a designated port
+    - Rapid STP is compatible with Classic STP(the RSTP switch will adopt a listeing, learing, forwarding proces)
+    - Protocol Versions: STP = version 0 , RSTP = Version 2
+    - In RSTP all switches originate and send thier own BPDUs from their designated ports, unlike STP which has the root bridge originate and the rest forward.
+    - All switches running RSTP send their own BPDUs every hello time(2 sec)
+      - Switches 'age' the BPDU info much more quickly. STP waits 10 hello intervals(20 sec), while RSTP waits 3 hello BPDUs(6 sec) before it considers a neighbor lost.
+        - it will 'flush' all MAC address learned on the interface
+    - RSTP Link Types:
+      - Edge: a port that is connected to an end host. Moves directly to a forwarding, without negotiation. Function like PortFast
+      - Point-to-point: a direct connection between two switches.
+      - Shared: a connection to a hub. Must opeerate in half-duplex mode.    
+
+
 
 
 ## CMD:
