@@ -32,7 +32,8 @@
       - same allowed VLANs/native VLAN (for trunk interfaces)
     - if an interface's configurations do not match the others , it will be excluded from the EtherChannel
     - Can be used for both layer 2 and layer 3:
-      - for layer 3:, use no switchport cmd before the channel-gourp mode cmd, then assign an ip address to the etherchannle port.  
+      - for layer 3:, use no switchport cmd before the channel-gourp mode cmd, then assign an ip address to the etherchannle port.
+      - ***MAKE SURE TO ENABLE IP ROUTING ON LAYER 3 SWITCHES***  
          
      
 
