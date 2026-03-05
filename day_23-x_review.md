@@ -36,7 +36,52 @@
       - ***MAKE SURE TO ENABLE IP ROUTING ON LAYER 3 SWITCHES***  
          
      
-
+# Day 24: Dynamic Routing :
+- recap:
+  - network route: a route to a netwokr/subnet (mask length </32)
+  - Host route: a route to a specific host (/32 mask)
+- Routers can use dynamic routing protocols to advertise informatoin about the routes they know to other routers (ie. you can reach 1192.196.3.0/24 via me(router 4))
+- They form 'adjacencies' / 'neighbor relationships' / 'neighborships' with adjacent routers to echange this informatoin.
+- if mulitple routes to a destianion are learned, the router determines which route is superior and adds it to the routing table. It uses the 'metric' of the route to decide which is superior (lower metric = superior) { this is simmlar to root cost in STP}
+  - IGP   :  Metric             ::: explain
+  - RIP   : Hop count           ::: each rotuer in the path counts as hop. link of all speeds are equal
+  - EIGRP : bandwidth and delay ::: complex forumla but the bandwidth of the slowes link in the route is used
+  - OSPF   : Cost                ::: the cost of each link is calc by bandwidth. total metric = total cost of each link in route
+  - IS-IS : cost                ::: total metric = total cost  of each link , but ***each link not auto calculated*** all links default cost = 10 
+- Dynamic routing protocols can be divided into two main categories:
+  - IGP(interior Gateway protocol):
+    - IGP = used to share routes within a single autonomus system(AS), which is a single organizatoin(ie. a company)
+      - Algorithm Type :
+        - Distance Vector: Routing infromation Protocol((RIP) /&/ Enhanced interior Gateway routing protocol(EIGRP)
+          - Distance vetor protocol were invented before link state protocols
+          - Distance vector protocols operate by sending the following to their directly connected neighbors:
+            - their known destination networks
+            - thier metric to reach their known destination networks
+          - This method of sharing route info is often called 'routing by rumer'
+            - becaue the router doesn't knowabout the network beyond its neighbors. It only knowns the information that its neighbors tell it.
+          - Called 'distance vector' because the routers only learn the 'distance'(metric) and 'vector'(direction, the next-hop router) of each route.   
+        - Link State : Open Shortest Path First(OSPF) /&/ Intermediate system to intermediate system(IS-IS):
+          - When using a link state routing protocol, every router creates a 'connectivity map' of the network
+          - to allow this, each router advertises info about its interfaces(connected networks) to its neighbors. THese adertisementsa are passed along to other routers, untill all routers in the ntwork develop the same map of the network
+          - each router independently uses this map to calculate the best routes to each destination
+          - Link state protocals user more resources(CPU) on the router, because more information is shared.
+          - Link state tends to be faster in reacting to changes in the network than distance vector protocols. 
+  - EGP(exterior gateway protocol):
+    - EGP = used to share routes between different autonomous systems
+      - Algoritm type : only Path Vector ->  Only EGP used in modern networks Border Gateway Protocol(BGP)
+- ECMP(Equal cost multi-path) : If a router learns two(or more) routes via the ***same routing protocol*** to the ***same destination***(same address and subnet mask) with the ***same metric***(root cost equiveleant [minus eth id .. etc]), both wil be added to routing table. Traffic will be ***load-balanced*** over both routes.
+-  Administrative Distance(AD):
+  - if a company uses more than one IGP (example OSPF and EIGRP), two diffrent routing procalls might be used
+  - Diffrent routing protocalls = diffrnet metric values = cann not be comapred
+  - AD is used to detrime which routing protocol is preferred. A lower AD is perferred and is thought to be more 'trustworthy'.
+    - AD Values :
+      - Direct = 0 , static =1, EIGRP = 90 , IGRP = 100 , OSPF = 110 , IS-IS = 115 , RIP = 120 , Unuseable route = 255
+      - Example an OSPF with metric value of 30 is perferred to a RIP with metric value of 3
+  - You can change the AD of a routing protocol:
+    - Floating static routes:
+      - by changing the AD of a static route, you can make it less preferred than routes learned by dynamic routing protocol to the same destianiotn( make sure AD is greater than rotuing prtocols AD)
+      - The route will be inactive(not in the routing table) unless the route learned by the dynamic routing protocol is removed.
+- ***IF multiple routing protocals have a path to same ip net (but diffrent subnets), the longest subnet prefix will be used***  
 
 
 ## CMD : 
