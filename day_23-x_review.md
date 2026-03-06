@@ -84,6 +84,33 @@
 - ***IF multiple routing protocals have a path to same ip net (but diffrent subnets), the longest subnet prefix will be used***  
 
 
+
+
+# Day 25 : RIP & EIGRP :
+- RIP : Routing information Protocol (industry standard)
+  - Distance Vector IGP
+  - Uses hop cout as its metric(bandwidth is irrelevant). Max hop count 15
+  - Has three versions: RIPv1 and RIPv2(used for IPv4) and RIPng(used for IPv6)
+    - RIPv1: only classfull address and does not suppport VLSM,CIDr. Messages are sent = 255.255.255.255. // RIPv2: supports VLSM, CIDR, multicast to 224.0.0.9 
+  - uses two message types:
+    - request : To ask RIP-enabled neighbor routers to send thier routing table
+    - Response: to send the local routers routing table to neighboring routers
+  - Default: 30 secons to share routing table
+  - To advertise a default route to the internet with other routers in AS, use cmd: (config-router)#default-information originate
+
+- EIGRP: Enhanced Interior gateway Routing Protocol
+  - considered an 'advanced' / 'hybrid' distance vector routing protocol.
+  - Much faster than RIP in reacting to changes in network, and can use more than 15 hops
+  - Messages sent using multicast 224.0.0.10
+  - is the only IGP that can preform unequal-cost load-balancing (by defaultit prefoms ECMP load-balancing over 4 paths like RIP)
+  - EIGRP uses a wildcard mask instead of a regular sbnet mask
+  - To determine the EIGRP router id priorty order:
+    - Manual config, highest loopback interface address, highest physical interface address  
+
+- Other:
+  - Wildcard mask: is like a sub mask but instead of '1' as on and '0' as off, it s the opposite. 
+    - Example : 172.16.1.14/24 : submask = 255.255.255.0 // wildcard mask = 0.0.0.255  
+
 ## CMD : 
 ### Load Balance :
 - #show etherchannel summary:
@@ -98,6 +125,11 @@
   - to config a EtherChannel
 - (config-if-range)#channel-protocol ? {lacp // pagp}
   - to configure the protocol. Not technacly neccesary if already done by config the group ^.
+ 
+### Dynamic Routing: 
+- #show ip protocols:
+  - shows routing protocol and AS,
+-  
  
 
 
