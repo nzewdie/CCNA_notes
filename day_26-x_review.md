@@ -74,7 +74,9 @@
 - (config-router)#maximum-paths [number of paths]:
   - to change how many ECMP path the router can choose to loadbalance to same destination
 - (config-router)#distance [distance]
-  - to configure the preffered routing protocol, the lower distance number the more prefered. AD  
+  - to configure the preffered routing protocol, the lower distance number the more prefered. AD
+- (config)#interface loopback [#]{0}:
+  - to create a loopback interface. Then assign it a loopback address.
 
 
 
