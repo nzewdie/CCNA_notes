@@ -61,8 +61,8 @@
 
 - (config)#router ospf [router_id]
   - Enter OSPF config mode
-- (config-router)#network [network_address] [wildcard_mask] area [area_#]:
-  - to assign what network the router is apart of and what area. Must be done for each network it is connected to (basicly per interface)
+- (config-router)#network [network_address of interface] [wildcard_mask] area [area_#] {#net 10.0.12.1 0.0.0.0 area 0}:
+  - to assign what network the router is apart of and what area. Must be done for each network it is connected to (basicly per interface). Basiclaly /32 add of the interface but with a 0.0.0.0 subnetmask.
 - (config-router)#passive-interface [interface_id]:
   - to tell the router to stop sending OSPF 'hello' messges out of the interface.
 - (config)#ip route 0.0.0.0 0.0.0.0 [ip_add of the next hop to the internet]:
