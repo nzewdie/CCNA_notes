@@ -65,7 +65,7 @@
   - to assign what network the router is apart of and what area. Must be done for each network it is connected to (basicly per interface)
 - (config-router)#passive-interface [interface_id]:
   - to tell the router to stop sending OSPF 'hello' messges out of the interface.
-- (config)#ip route 0.0.0.0 0.0.0.0 203.0.113.2:
+- (config)#ip route 0.0.0.0 0.0.0.0 [ip_add of the next hop to the internet]:
   - to make a default route. A route to the 'internet'
 - (config-router)#default-information originate:
   - to advertise default route info to its neighbors
