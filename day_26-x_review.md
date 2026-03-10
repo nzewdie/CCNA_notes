@@ -31,7 +31,42 @@
   - 2) Higest IP address on a loopback interface
   - 3) Highest IP address on a physical interface
 - ASBR (autonomous system boundary router): is an OSPF router that connects the OSPF network to an external network.
-  - If the router is connected to the internet, after using the 'default-information originate' command, the router becomes the ASBR 
+  - If the router is connected to the internet, after using the 'default-information originate' command, the router becomes the ASBR
+
+#### Day 27:
+- OSPF's metric is called cost
+  - it is automatically calculated by dividing a reference bandwidth value by the interface's bandidth.
+  - the default reference bandwidth is 100 mbps, but can be and should be changed.
+    - should be changed because since there is no cost value below 1, it would assume a fastethernet, gigabet, and 10Gig ethernet are equal.
+    - use cmd: auto-cost referecne-bandwidth [#_mbps] . Make sure the #mbps is much greater than the fastest connection can hold so 100000 is usulaly good. Do to all routers.
+  -  loopback interfaces have a cost of 1
+  -  You can change the ospf cost of an interface, which will take priority over the auto calculated cost.
+    - you can also change the interface bandwidth, which would impact the auto-cost calc, but this is not recommended since it would affect more then just OSPF cacl.
+- OSPF neighbors:
+  - When OSPF is activated on an interface, the router starts sending OSPF hello mesages out of the interface at regualr intervales(hello timer). These are used to introduce the router to potential OSPF neighbors.
+  - The default hello timer is 10 sec on an Ethernet connection
+  - Hello messages are multicast to 224.0.0.5(multicast add for all ospf routers)
+  - OSPF messages are encapsulated in an IP header, with a value of 89 in the protocol field.
+  - OSPF Hello messages include : Source Router ID, and destination router id 
+### OSPF Neighbor States:
+- Down state: Once OSPF is activated on a routers(R1) interface, it will send an OSPF hello message to 224.0.0.5. Dest router ID : 0.0.0.0 because it doesnt know it yet.
+  - It doesnt know about any OSPF neighboers yet, so the current neighbor state is down.
+- Init State: when the R2(second router) recjives teh Hello packet, it will add an entry for R1 to its OSPF neighbor table.
+  - In R2's neighbor table, the relationship with R1 is now in the init state. Init state = Hello packet recived, but own router ID is not in the Hello packet.
+- 2-way State: R2 will send a Hello Packet containt the RID of both routers. R1 will insert R2 into its OSPF neighbor table in the 2-way state.
+  - R1 will send another Hello message, this time containg R2's RID. now both routers are in the 2-way state. Both routers recive a paket with its own RID in it.
+  - If both routers reach teh 2-way state, it means that all of the conditions have been met for them to become OSPF neighbors. They can now share LSAs to buld a common LSDB
+  - In some networks **DR(Designated Router) and BDR(Backup Designated Router)** will be elected.
+- Extrart state: The router with the higher RID wil become the Master and initiate the exchange. The router with the lower RID will become the slave. (2.2.2.2 > 1.1.1.1) R2 = master, R1= slave
+  - to decide the Master and Slave, they exchange **DBD(Database Description)** packets
+- Exchange State: the routers exchange DBDs which caontaion a list of the LSAs in thier LSDB.
+  - these DBDs do not include detailded info about the LSAs, just basic info. The reciveing routers use this to determine which LSAs they must recive form they nighbor that they dont have
+- Loading State: routers send **Link State Request(LSR)** messages to request that thier neighbors send them any LSAs they dont have.
+  - LSAs are sent in **Link State Update(LSU)** messages. The routers send **LSAck(link-state acknowledgement)** messages to acknowledge that they received the LSAs
+- Full State: the routers have full OSPF adjacency and identical LSDBs.
+  - they continue to send and listen for Hello packets(every 10 sec by default) to maintain the neifhbor adjacency. Every time a hello packet is recieved, the 'dead'timer reserts(40 sec)
+  - if dead timer = 0, then neighbor is removed.
+  - the routers will continue to share LSAs as the network chagnes to make sure each router has the complte and accurate map of the network (LSDB)      
  
 
 
@@ -56,13 +91,14 @@
     - to tell how many ECMP paths one can have to load-balance    
  
 ### Day 26: basic OSPF config:
+
 - #show ip protocols:
   - shows routing protocol, router id, if ASBR router, number of areas in the router, maximum pahts, routing for networks, passive interfaces, routing ingo sources(router neighbors), distance
-
 - (config)#router ospf [router_id]
   - Enter OSPF config mode
 - (config-router)#network [network_address of interface] [wildcard_mask] area [area_#] {#net 10.0.12.1 0.0.0.0 area 0}:
   - to assign what network the router is apart of and what area. Must be done for each network it is connected to (basicly per interface). Basiclaly /32 add of the interface but with a 0.0.0.0 subnetmask.
+    - simply tells the router which interfaces to activate the OSPF protocol on 
 - (config-router)#passive-interface [interface_id]:
   - to tell the router to stop sending OSPF 'hello' messges out of the interface.
 - (config)#ip route 0.0.0.0 0.0.0.0 [ip_add of the next hop to the internet]:
@@ -77,6 +113,28 @@
   - to configure the preffered routing protocol, the lower distance number the more prefered. AD
 - (config)#interface loopback [#]{0}:
   - to create a loopback interface. Then assign it a loopback address.
+ 
+### Day 27: OSPF part 2:
+- #show ip ospf interface brief:
+  - shows the interface, ip add/mask, cost
+- #show ip ospf neighbor:
+  - shows neighbor id, state(full,loading ..etc), dead time, address, interface
+- #show ip ospf interface [interface_id]:
+  - show ospf detils about the interface
+ 
+- (config-if)#ip ospf [proccess_id] area [area#]:
+  - to active OSPF directly on an interface, without needing to do the network command.
+
+- (config-router)#passive-interface default:
+  - to configure all interfaces as OSPF passive
+- (config-router)#no passive-interface [interface_id]:
+  - to make a specific interface active
+
+-       
+- (config-router)#auto-cost reference-bandwidth [mbps_value]:
+  - used to change the refrence cost. make sure it is quite large (100000)
+- (config-if)#ip ospf cost [value]:
+  - to change the ospf cost of an interface  
 
 
 
