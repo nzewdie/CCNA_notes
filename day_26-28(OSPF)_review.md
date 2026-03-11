@@ -206,7 +206,12 @@
   - to activate ospf authenticaion
  
 - (config-if)#ip mtu [bytes_value]:
-  - to set the ip mtu 
+  - to set the ip mtu
+  
+ 
+- #show ip ospf database:
+  - To examine the LSDB and see what LSAs are present. 
+
 
 
 
