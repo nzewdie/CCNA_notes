@@ -40,20 +40,91 @@
       - Virtual MAC address: 0000.b400.xxyy (xx = GLBP group number, YY = AVF number)
    
 
+# Day 30: TCP & UDP
+- Functions of Layer 4 (Transport Layer):
+  - Provides transparent transfer of data between end hosts. (end hosts dont 'worry' about layers 1-3)
+  - Provides (or doesn't provide) various services to applications:
+    - reliable data transfer
+    - error recovery
+    - data sequencing
+    - flow control
+  - Provides Layer 4 addressing (port numbers)
+    - identify the Application Layer Protocol
+    - Proviedes session multiplexing
+      - a session : is an exchange of data between two or more communicationg devices
+    - The following ranges have been designated by IANA (Internet Assigned Numbers Authority):
+      - Well-known port numbers: 0 - 1023 (ex. 80 = HTTP , 21 = FTP)
+      - Reginsterd port numbers: 1024 - 49151
+      - Ephemeral/private/dynamic port numbers: 49152 - 65535
+- TCP (Transmission Control Protocol):
+  - TCP is connection-oriented
+    - before actually sending data to the destination host, the two hosts communicate to establish a connection. Once the connection si established, the data exchange begins.
+    - to establish connection, TCP uses TCP Three-way Handshake
+      - 1.SYN Flag -> 2. Syn flag, ACK Flag sent back <- 3. Ack Flag ->
+    - Terminate connetion:
+      - 1.FIN flag -> 2. ACK flag <- 3. FIN flag <- 4. ACK flag ->  
+  - TCP provieds reliable communication
+    - The destination host must acknowledge that it received each TCP segment
+    - if a segment isn't acknowledged, it is sent again
+      - TCP Retransmission:
+        - if end host does not recive an ACK when it was supposed to, it will resend the segment  
+  - TCP provides sequencing
+    - sequence numbers in the TCP header allow destination hosts to put segments in the correct order even if they arrive out of order.
+    - Sequencing/ acknowledgement process:
+      - Hosts set a random initial sequence number
+      - Forward acknowledgement is used to indicate the sequnece number of the next segment the host expects to recive (ex seq:10 -> seq:50,ack11 -<  seq:11,ack51 -> seq:51,ack12 ...)   
+  - TCP provides flow control
+    - the destination host can tell the source host to increase/decrease to rate that data is sent
+      - Since acknowleging every single segment is inefficnet, the TCP header's Window Size field is used
+        - The window size field allows more data to be sent before an acknowledgment is required
+        - A 'sliding window' can be used to dynamically adjust how large the window size is.
+- UDP (User Datagram Protocol):
+  - UDP is not connection-oriented
+    - does not esteablish connection before sending data, it just sends it
+  - UDP does not provide reliable communicatoin
+    - Segments are sent 'best-effort', if a segment is lost it can not be re-transmited
+  - UDP does not provide sequencing
+    - there is no sequnence number field in the UDP header
+  - UDP does not provide flow control
+    - there is no 'window size' field
+- TCP vs UDP:
+  - TCP provides more features than UDP, but at the cost of additonal overhead
+  - For applications that require relaible communications (for example downloading a file), TCP is preferred.
+  - For applicatoins like real-time voice and video, UDP is preferred.
+  - There are some applicaoins that use UDP, but provide reliability etc within the applicaoin itself.
+  - Some applications use both TCP & UDP, depending on the situation.
+- Port Numbers :
+  - TCP:
+    - FTP data = 20
+    - FTP control = 21
+    - SSH = 22
+    - TELENET = 23
+    - SMTP = 25
+    - HTTP = 80
+    - POP3 = 110
+    - HTTPS = 443
+  - UDP:
+    - DHCP server = 67
+    - DHCP client = 68
+    - TFTP = 69
+    - SNMP agent = 161
+    - SNMP manager = 162
+    - Syslog = 514
+  - TCP & UDP:
+    - DNS (53)    
 
-
-    ### CMD
-    #### Day 29 : FHRP (HSPR)
-    - #show standby:
-      - to see the FHRP config 
-    - (config-if)#standby version 2:
-      - to activate HSRP v2
-    - (config-if)#standby [group#] ip [ip_address of gateway]
-      - to configure the virtual IP
-    - (config-if)#standby [group#] priority [value]:
-      - to configure the priority value. // highest value (defualt 100) -> if priority tie : then highest IP address
-    - (config-if)#standby [group#] preempt:
-      - causes the router to take the role of active router, even if another router already has the role.(If higher priority)      
+### CMD
+#### Day 29 : FHRP (HSPR)
+- #show standby:
+  - to see the FHRP config 
+- (config-if)#standby version 2:
+  - to activate HSRP v2
+- (config-if)#standby [group#] ip [ip_address of gateway]
+  - to configure the virtual IP
+- (config-if)#standby [group#] priority [value]:
+  - to configure the priority value. // highest value (defualt 100) -> if priority tie : then highest IP address
+- (config-if)#standby [group#] preempt:
+  - causes the router to take the role of active router, even if another router already has the role.(If higher priority)      
 
 
 
