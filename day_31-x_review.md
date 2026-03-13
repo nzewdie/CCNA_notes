@@ -1,4 +1,6 @@
 # Day 31/32/33 : IPv6
+
+### Day 31
 - Hexadecimal Review
   - Binary Prefix = 0b , Decimal prefix = 0d, Hexadecimal prefix = 0x
   - Each hexadicimal digit = 4 binary bits (ex. 15 = 1111 = F) ***Hexadecimal is capital letters***
@@ -42,17 +44,91 @@
           - so to put it all together  [2001:0DB8:8B00:0001:FB89] = /80 :[017] = /92 ///B -> 8 :0020:0011 /93 - > 2001:0DB8:8B00:0001:FB89:0178:: /93
    
 
+## Day 32 :
+- EUI-64:
+  - EUI stands for Extended Unique Identifier
+  - (Modified) EUI-64 is a method of converting a MAC address (48 bits) into a 64-bit interface identifier.
+  - This interface identifier can then become the 'host portion' of a /64 IPv6 address
+  - how to convert the MAC address:
+    - Divide the MAC address
+      - ex. 1234 5678 90AB -> 1234 56  |  78 90AB
+    - Insert FFFE in the middle
+      - ex. 1234 56   78 90AB  ->  1234 56FF FE78 90AB
+    - invert the 7th bit (from 1 -> 0 or 0 -> 1)
+      - 7th bit is in the second hexadecimal . 1[2]34 56FF FE78 90AB
+      - so 0x2 = 0b0010 ... and if we invert the 7th bit 00[1]0 -> 00[0]0 ... so 0b0000 -> 0x0 
+        -  final result = 1034 56FF FE78 90AB
+  - Basically it allows for an easy way to automaticaly and uniquly assign ipv6 addressess. So that seing the IPv6 address of a devices indicatees immediatly what hte mac address is...
 
+- IPv6 address types:
+  - Global unicast addresses:
+    - global unicast IPv6 addresses are public addresses which can be used over the internet
+    - Must register to use them. Because they are public addresses, it is expected that they are globally unique.
+    - All addresses which aren't reserved for other purposes. Originaly defined as the 2000::/3 block
+    - ***global routing prefix is the first 48 bits**** 
+  - Unique local Addresses:
+    - unique local IPv6 address are private address which cannont be used over the internet
+    - You do not need to register to use them, since ethey cant be routed over the internet.
+    - uses the address block FD00::/7
+    - the global id should be unique so that addresses don't overlap when companies merge
+    - ***if FD is the first 2 char then the remaing 40 bits is the global id****
+  - Link-Local Addresses:
+    - Link-local ipv6 addresses are automatically generated on ipv6-enabled interfaces
+    - uses the address block FE80::/10 , but standard is FE80::/16
+    - the interface ID is genrated using EUI-64 rules
+    - Link-local means that the addresses are used for communication within a single link(subnet).
+      - routers will not route packets with a link-local destination ipv6 address
+    - Common uses of link-local addresses:
+      - routing protocol peerings (OSPFv3 uses it)
+      - next-hop addresses for static routes
+      - Neighbor Discorvery Protocol (NDP, ipv6 version of ARP)
+  - Multicast addresses:
+    - IPv6 uses range FF00::/8 for multicast
+    - since IPv6 doesnt use broadcast, it will use multicast instead.
+    - Multicast address purposes:
+      - all nodes/host(broadcast): IPv6 = FF02::1 | IPV4 = 224.0.0.1
+      - All routers              : IPv6 = FF02::2 | IPV4 = 224.0.0.2
+      - all ospf routers         : IPv6 = FF02::5 | IPV4 = 224.0.0.5
+      - all ospf DRs/BDRs        : IPv6 = FF02::6 | IPV4 = 224.0.0.6
+      - all RIP routers          : IPv6 = FF02::9 | IPV4 = 224.0.0.9
+      - all EIGRP routers        : IPv6 = FF02::A | IPV4 = 224.0.0.10
+    - Multicast address scopes:
+      - IPv6 defines multiple multicast 'scopes' which indicate how far the packet should be forwarded.
+      - IPv6 multicast scopes:
+        - interface-local(FF01): The paket doesnt leave the local device. Can be used to send traffic to a sercice within the local device.
+        - Link-local(FF02): The packet remains in the local subnet. Routers will not route the packet between subnets
+        - Site-local(FF05): The packet can be forwarded by routers. Should be limited to a single physical locataion.
+        - orgainizatoin-local(FF08)
+        - Global(FF0E)
+    - Anycast is a new feature of IPv6
+      - anycast is 'one-to-one-of-many'
+      - multiple routers are configured with the same IPv6 address
+        - they use routing protocol to advertise the address
+        - when hosts send packets to the destinatoin address, rotuers will forward it to the nearest router configured with that ip address(based on routing metric)
+- Other IPv6 addresses:
+  - :: = the unspecified ipv6 address
+    - ipv4 equivalent : 0.0.0.0
+  - ::1 = the loopback address
+    - ipv4 equivalent: 127.0.0.0/8 address range        
 
 
 ### CMD :
 - #show ipv6 interface brief :
   - show ipv6 interface info 
+
 - R1(config)#ipv6 unicast-routing :
   - allows the router to preform IPv6 routing
-- R1(config-if)#ipv6 address [ipv6_address_ with prefix]
-  - to assign an ipv6 address to the interface  
-       
+
+- R1(config-if)#ipv6 address [ipv6_address_ with prefix]:
+  - to assign an ipv6 address to the interface
+- (config-if)#ipv6 address [ipv6_just_net_add] [prefix] eui-64:
+  - to configure an interface using EUI-64 
+
+- R1(config-if)#ipv6 enable:
+  - to eneable ipv6 on an interface (and enable link-local address)
+
+- (config-if)#ipv6 address [ipv6_address] /128 anycast:
+  - to configure an anycast address to the interface      
 
 
 
