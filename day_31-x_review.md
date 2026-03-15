@@ -126,9 +126,12 @@
 
 - R1(config-if)#ipv6 enable:
   - to eneable ipv6 on an interface (and enable link-local address)
+- (config)#ipv6 route [ipv6_net_add_of_dest][prefix] [interface_of_hop][link_address_of_next_hop]:
+  - to congure a static ipv6 route without configuring an ipv6 address on the interface. Using only the link-address 
 
 - (config-if)#ipv6 address [ipv6_address] /128 anycast:
-  - to configure an anycast address to the interface      
+  - to configure an anycast address to the interface
+
 
 
 
