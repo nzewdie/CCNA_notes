@@ -44,11 +44,10 @@
 #### Standard ACLs
 - #show access-list:
   - to show standard access list(s)
- 
-
-- (config)#access-list [acl_#] remark [description]:
+ - (config)#access-list [acl_#] remark [description]:
   - to write a remark/description of the ACL. Only shows in running config
 
+-
 
 - (config)#access-list [acl_#] {deny | permit} [ip_add] [wildcard-mask] {{{also could use 'any' insead of ip/wildcard}}}:
   - to configure a standard numbered ACL + add a 'rule'/ ace to it 
