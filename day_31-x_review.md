@@ -111,10 +111,78 @@
   - ::1 = the loopback address
     - ipv4 equivalent: 127.0.0.0/8 address range        
 
+## Day 33 :
+- IPV6 Header | fixed size = 40 bytes :
+  -  Version : 4 bits in legth
+    - indicate th version of IP and a fixed value of 6 (ob0110) = ipv6
+  - Traffic Class : 8 bits in length
+    - Used for Qos (Quality of Service), to indicate high-priority traffic
+  - Flow label : 20 bits in length
+    - Used to identify specific traffic 'flows'
+  - Payload length : 16 bits
+    - indicates the length of the payload(the encapsulated Layer 4 segment) ***in bytes***
+  - Next Header  : 8 bits
+    - indicates the type of the 'next header' (header of the encapsulated segment), for example TCP or UDP. Same function as ipv4 'protocol' field
+  - Hop limit : 8 bits
+    - the value in this filed is decrimented by 1 by each router that forward it. if it reaches 0, the packet is discarded. same as ipv4 'TTL' field
+  - Source/destinatoin : 128 bits each (256 bits total)
+    - contain the ipv6 address of the packet's source and intended destination.
+- Solicited-Node Multicast Address:
+  - An IPv6 solicited-node multicast address is calculated from a unicast address.
+    - Set address = ff02::1:ff + last 6 hex digites of unicast address
+      - ex. ff02::1:ff[a2:00b1] where a2:00b1 came from last 6 hex digit of a unicast address.
+- Neighbor discovery Protocol:
+  - Neighbor Discovery Protocl (NDP) is a protocol used with IPv6.
+  - It has various funciton, and one of those functions is to replace ARP, which no longer used in IPv6.
+  - The ARP-like function of NDP used ICMPv6 and solicited-node multicast addresses to learn the MAC address of other hosts.(ARP in ipv4 uses boradcast messages.
+    - Neighbor Solicitation(NS) = ICMPv6 Type 135 == Basically ipv6 equiv of ARP request
+    - Neighbor Advertisement(NA) = ICMPv6 Type 136 == basically ipv6 equiv of ARP reply
+  - Another function of NDP allows host to automatically discover routers on the local network.
+    - Two messages are used for this process:
+      - Rotuer Solicitatoin (RS) = ICMPv6 Type 133
+        - sent to multicast address FF02::2 (all routers)
+        - Asks all routers on the local link to identify themselves.
+        - Sent when an interface is enabled/host is connected to the network.
+        - Simplified.... when a interface is activated/connected it will ask if there are any rotuers on the connected to identify themselves
+      - Router Advertisement (RA) = ICMPv6 Type 134
+        - sent to multicast address FF02::1 (all nodes)
+        - the router annonces its prfesence, as well as other info about the link.
+        - these messages are sent in response to the RS messages but are also sent periodically even without an RS.
+- SLAAC:
+  - Stands for stateless address auto-configuratoin
+  - Host use the RS/RA messages to learn the IPv6 prefix of the local link (ie. 2001:db8::/64), and then automatically generate an IPv6 address
+  - Using the IPv6 address [prefix/prefix lenght] eui-64 command, requres mainual entry of the prefix
+  - using the ipv6 address autoconfig command, you dont need to enter the prefix. The device uses NDP to learn teh prefix used on the local link.
+    - The decice will use EUI-64 to generate the interface id, or it will be randomy generated
+- Duplicate Address Detectoin (DAD):
+  - Duplicate address detection(DAD) allows host to check if other devices on the local link are using the same IPv6 address.
+  - anytime an ipv6-enabled interface initilizez or gets assigned an ipv6 address, it will prefor DAD
+  - DAD process : the host devices will send an NS to its own IPv6 addres, if it doenst get a rwepply, it know the address is unique.
+
+- IPv6 static routing:
+  - CMD:' IPv6 route destination/prefix-length {next-hop | exit-interface [next-hop]} [ad]
+  - Names for static routes config :
+    - Directly attached static route: only the exit interface is specified :  ipv6 route destination/prefix-length {exit-interface}
+      - in IPv6, you cannot use this with an Ethernet interface
+    - Recursive static rotue : only the next hop is specified : IPv6 route destination/prefix-length {next-hop}
+    - Fully specified static route: Both the exit interface and next hop are specified :  IPv6 route destination/prefix-length {exit-interface [next-hop]}
+      - To use Link-local next-hop address, you must use a fully specified static route.  
+  - IPv6 IPv6 Route:
+    - Network route: ipv6 route [dest] [prefix-length] [next hop]
+    - host route: ipv6 route [dest] /128 [next_hop]
+    - default rotue : ipv6 route ::/0 [next_hop]
+    - flooting route : ipv6 [dest] [prefix-length] [next_hop] [ad > current routing protocol]
+      - a backup static route.
+        
+
+
+
 
 ### CMD :
 - #show ipv6 interface brief :
-  - show ipv6 interface info 
+  - show ipv6 interface info
+- #show IPv6 neighbor:
+  - to see the IPv6 neighbor table (ipv6 addresss, age...) 
 
 - R1(config)#ipv6 unicast-routing :
   - allows the router to preform IPv6 routing
@@ -122,7 +190,9 @@
 - R1(config-if)#ipv6 address [ipv6_address_ with prefix]:
   - to assign an ipv6 address to the interface
 - (config-if)#ipv6 address [ipv6_just_net_add] [prefix] eui-64:
-  - to configure an interface using EUI-64 
+  - to configure an interface using EUI-64
+- (config-it)#ipv6 address autoconfig :
+  - to use SLAAC to auto config ipv6 address on interface 
 
 - R1(config-if)#ipv6 enable:
   - to eneable ipv6 on an interface (and enable link-local address)
