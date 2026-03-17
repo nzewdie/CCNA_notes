@@ -31,9 +31,25 @@
 
   - Extended ACLs: Match based on sourece/destinatoin IP, source/destination port, etc.
     - Extended numbered ACLs
+      - Extended ACLs can use 100-199, 2000-2699 
     - Extended named ACLs
    
+# Day 35 Extended ACLs
+- Advantages of named ACL config mode
+  - you can use named ACL config mode for numberd ACLs
+  - you can easily delete individual entries in the ACL with 'no [entry-number]
+    - when config/editing numbered ACLs from global config mode, you cant delete individeual entries, only the entiere ACL.
+  - you can insert new entries in between other entries by specifying the sequeince number
+- Resequencing ACLs are possoible with the ip access-list resequince cmnd
 
+- Extended ACLs
+  - They can be numbered or named, just like stnadard ACLs
+    - numbered = 100-199, 2000-2699
+  - They can match traffic based on more prameters, so they are more precise (and more complex) than standard ACLs
+  - We will focus on matching based on these main parameters: Layer 4 protocol/port, source address, and destination address
+    - when matching TCP/UDP, you can optionally specify the source and/or destination port numebrs to match
+      - r1(config-ext-nac1)deny tcp src-ip eq  [src-port-num] dest-ip [dest-port-num]
+  - Extended ACLs shoud be applied as close to the source as possible, to limit how far the packets travel in the network before being denied.   
 
 
 
@@ -58,7 +74,24 @@
   - to assign a 'rule'/ace to a Standard named acl
 
 - (config-if)#ip access-group [acl_#] {in | out }
-  - to attach an ACL group/list to an interface 
+  - to attach an ACL group/list to an interface
+ 
+- (config)#access-list [ACL_# (100-199)]  [ permit | deny] [Layer_4_protocol] [src_ip] [dest_ip]:
+  - to configure an extended numberd ACL + add a 'rule' ACE to it
+
+- (config)#ip access-list extended {name | number}
+  - to create a named Extended ACL + enter 'extened named ACL config mode'
+- (config-ext-nacl)# [seq-num ((optional))] [permit | deny] [layer4_protocol] [src_ip] [dest_ip]:
+  - to assign a 'rule'/ ACE to an extened ACL
+ 
+- (config-ext-nac1){permit | deny} [tcp/udp/layer4proto] [src-ip] [eq/gt/lt/range/neq]  [src-port-num] [dest-ip] [eq/gt/lt/range/neq] [dest-port-num] 
+  - speciffic extened ACL   
+ -----------
+- (config-std-nacl)#no [entry#]:
+  - to delete a specific entry/rule in an ACL. This must be done in acl config mode.
+ 
+- (config)#ip access-list reqequnce [acl#/name] [staring_sequence_number] [incrimient_by_value]:
+  - to resequence the ACL. 
 
 
 
