@@ -78,14 +78,20 @@
  
 - (config)#access-list [ACL_# (100-199)]  [ permit | deny] [Layer_4_protocol] [src_ip] [dest_ip]:
   - to configure an extended numberd ACL + add a 'rule' ACE to it
+  - ***always use the dest port instead of soruce port*** 
+
 
 - (config)#ip access-list extended {name | number}
   - to create a named Extended ACL + enter 'extened named ACL config mode'
 - (config-ext-nacl)# [seq-num ((optional))] [permit | deny] [layer4_protocol] [src_ip] [dest_ip]:
   - to assign a 'rule'/ ACE to an extened ACL
+  -   - ***always use the dest port instead of soruce port*** 
+
  
 - (config-ext-nac1){permit | deny} [tcp/udp/layer4proto] [src-ip] [eq/gt/lt/range/neq]  [src-port-num] [dest-ip] [eq/gt/lt/range/neq] [dest-port-num] 
-  - speciffic extened ACL   
+  - speciffic extened ACL
+  - ***always use the dest port instead of the source port, since source port basicaly random*** 
+  
  -----------
 - (config-std-nacl)#no [entry#]:
   - to delete a specific entry/rule in an ACL. This must be done in acl config mode.
