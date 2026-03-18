@@ -53,6 +53,8 @@
     - Devices can also 'peer' with devices at the same stratum to provide more accurate time. This is called 'Symmetric active' mode
     - An NTP client can sync to multiple NTP servers    
 
+  - NTP config :
+    - NTP master default stratum = 8  
 
 
 
@@ -109,9 +111,40 @@
 - (config)# clock timezone [name_of_timezone] [hours-offset] {opt: min-offset}
   - to config the time zone
 - (config)# clock summer-time recurring [name_of_daylight_savings] [start] [end] {opt: offset}
-  - to configure the 'auto' daylight saving update 
+  - to configure the 'auto' daylight saving update
+ 
+ 
+- #clock read-calendar:
+  - to adjust the routers software clock to match the hardware clock
+- #clock update-calendar:
+  - to adjust the routes hardware clock to match the software clock  
 
+#### NTP config:
+- #show ntp associations:
+  - to see addresses, ref clock, statum level, etc ...
+- #show ntp status:
+  - clock synch, stratum of router, refrence   
 
+- (config)#ntp sever [server_ip] {opt: prefer}:
+  - to assign/sync an ntp server to the router. There can be more than one. {prefer: if you want to manually set a prefered ntp server}
+ 
+- (config)# ntp update-calendar:
+  - used to set the hardware clock using ntp
+
+- (config)#ntp source [loopback# or interface]:
+  - to specify the source of ntp packets
+
+- (config)#ntp master {opt: stratum}:
+  - to act as an NTP master clock
+ 
+- (config)#ntp peer [peer_ip_add]:
+  - to sync with peer
+
+- To configure NTP authenticatoin:
+  - NTP authenticate : :: to enable NTP authtication
+  - NTP authentication-key [key-number] md5 [key] : :: create the NTP authenication key(s)
+  - NTP trusted-key [key-number]: :: specify the trusted key(s)
+  - NTP server [ip-add] key [key-number]: :: to specify which key to use for the server. Command not needed on the server  
 
 
 
