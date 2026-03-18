@@ -19,11 +19,39 @@
   - LLDP timer = 30 sec && LLDP holdtime = 120 sec  
 
 
+# Day 37 NTP 
+- The importanced of time:
+  - All devices have and internal clock
+  - In Cisco IOS, you can view the time with the '#show clock' cmd
+    - the default time zone is UTC (Coordinated Universal Time)
+  - '#show clock detail' cmd will show the time source
+    - '*' = time is not considered authoriitatice/// the hardware calendar is the default time source
+  -  For networking, the most importance reason to have accurate time on a device is to have accurate logs for troubleshooting.
+    - ex. Syslog
+  - You can configure the hardware clock (calendar) and the software clock. Althouh they are sperate, you will want to synchoronize the two times        
 
-
-
-
-
+- Network Time Protocol (NTP):
+  - Since manually configuring time on a devices is not scalable, NTP was created.
+  - NTP allows automatic syncing of time over a network
+  - NTP clinets request the time from NTP servers.
+    - A device can be an NTP server and NTP clinet at the same time.
+  - NTP allows accuracy of time within -1 milisec if NTP server is in the same LAN, or within -50 milisec if server is outside of LAN.
+  - The 'distance' of an NTP server from the original referance clock is called startum
+    - The lower the stratum, the 'better' the NTP server
+  - NTP uses UDP port 123 to communicate
+ 
+  - Reference Clocks:
+    - a refernce clock is usually a very accurate time device like an atomic clck or a GPS clock.
+    - refernce lcocks are stratum 0 within the NTP hierachy.
+ 
+  - NTP Hierarchy:
+    - Referce cloks are stratum 0
+    - Stratum 1 NTP servers get thier time from referenc clocks /// ***Primary servers***
+    - Stratum 2 NTP servers get their time from stratum 1 NTP servers ////***secondary servers(inlcuding all below****
+    - Stratum 3 NTP servers get thier time from stratum 2 NTP servers
+    - Stratum 15 is the Max. Anything after is unrealiable
+    - Devices can also 'peer' with devices at the same stratum to provide more accurate time. This is called 'Symmetric active' mode
+    - An NTP client can sync to multiple NTP servers    
 
 
 
@@ -66,7 +94,22 @@
   - (config)# lldp holdtime [sec_val]:
     - to configure LLDP holdtimer
 
-   
+### NTP CMD
+#### Manual Time config
+- #show clock {optional: detial}:
+  - to see software clock
+- #show calendar :
+  - to see hardware clock (calendar)
+     
+- #clock set [hh:mm:ss {optionaly [day]  [month] ] [year]
+  - to set the software clock
+- #calendar set [hh:mm:ss {optionaly [day]  [month] ] [year]
+  - to set the hardware clock (calendar)
+
+- (config)# clock timezone [name_of_timezone] [hours-offset] {opt: min-offset}
+  - to config the time zone
+- (config)# clock summer-time recurring [name_of_daylight_savings] [start] [end] {opt: offset}
+  - to configure the 'auto' daylight saving update 
 
 
 
