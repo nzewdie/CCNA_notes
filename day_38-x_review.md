@@ -38,7 +38,47 @@
   - Although you can configure each router to act as a DHCP server for its connected LANs, Large enterprises often choose to use a centrilized DHCP server
     - if a server is centrilized, it wont receive teh DHCP clients' broadcast DHCP messages. (broadcast mess cant leave local subnet)
   - To fix this, you can config a router to act as a DHCP relay agent
-    - The router will forward the clients' broadcast DHCP messages to the remote DHCP server as unicast messages.   
+    - The router will forward the clients' broadcast DHCP messages to the remote DHCP server as unicast messages.
+
+
+# Day 40 SNMP (Simple Network Management Protocol)
+- SNMP can be used to monitor the status of devices, make configuration changes, etc.
+- There are two main types of devices in SNMP:
+  - Managed devices:
+    - Devices being managed using SNMP//ex. network devices like routers and switches
+  - Network Management Station (NMS):
+    - The device/devices managing the managed devices// THE SNMP 'server'
+
+- SNMP Operations:
+  - Managed devices can notify the NMS of events
+  - The NMS can ask the managed devices for infromtaion about their current status
+  - The NMS can tell the managed devices to change aspects of thier configuratoin
+ 
+- SNMP Components:
+  - NMS:
+    - The SNMP Manger : is the software on the NMS that interacts with the managed devices
+      - receives notificatoin, send requests for info, send config changes, etc.
+    - The SNMP Applicatoin: provides an interface for the network admin to interact with.
+      - Displays alerts, statistics, charts, etc.
+  - Managed Device:
+    - SNMP Agent: is the SNMP software running on the managed devices that interacts with the SNMP manager on the NMS
+      - it sends notificatoins to/recive messages from teh NMS
+    - The Management Informatoin Base (MIB) : the structure that contians the variables that are managed by SNMP
+      - each variable is identified with an Object ID (OID)
+      - Example variables: Interface status, traffic throughput , cpu usage, temp , etc.
+ 
+  - SNMP Versions :
+    - SNMP v1 : Original verstoin of SNMP
+    - SNMP v2c: Allows the NMS to tetrive large amounts of infromation in a single request, more efficinet.
+    - SNMPv3: A much more secure version of SNMP that supports strong encryption and authenticatoin. This is the 'best' version.
+ 
+  - SNMP Messages:
+    - Read : messages sent by NMS to read info from Managed Devices : 'Get' message
+    - Write: messages sent by NMS to change information on the Managed devcies : 'set' message
+    - Notification: messages sent by the managed devices to alert the NMS of a particular event : 'Trap' (unrealible) 'inform' (relaible)
+    - Response: Messages sent in resonse to a previous message/request : 'response' messages
+ 
+  - SNMP Agent = UDP 161 // SNMP Manager = UDP 162        
 
 ## CMD 
 #### DNS CMD
