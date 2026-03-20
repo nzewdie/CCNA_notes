@@ -80,6 +80,52 @@
  
   - SNMP Agent = UDP 161 // SNMP Manager = UDP 162        
 
+
+# Day 41 Syslog
+- Syslog is an industry standard protocol for message logging
+- on network devices, syslog can be used to log events such as changes in interface status, changes in OSPF neighbour status, system restarts, etc
+- The messages can be displayed in the CLI, saved in the device's RAM, or sent to an external Syslog server
+- Logs are essential in all aspects of network motitering and troubleshooting.
+
+- Syslog Message Format: ***{seq : time stamp : facility-severity-MNEOMIC: description}***
+  - Seq : a sequence number indication the order/sequece of the messages :: often times not used
+  - timestamp : a timestamp indication the time the message was generated :: may or may not be displayed, BUT SHOULD BE 
+  - facility: a value that indicates which process on teh device generated the message
+  - Sevirty: a number that indicates the severity of logged event.
+    - Level :: keyword ::: descritoin
+      - 0 : Emergency ::: system is unsable
+      - 1 : Alert ::: action must be taken immediately
+      - 2 : Critical ::: critical conditions
+      - 3 : Error ::: Error conditions
+      - 4 : Warning ::: warning conditions
+      - 5 : Notice/Notificatoin ::: Normal but significant condition
+      - 6 : Informational ::: Informal Messages
+      - 7 : Debugging ::: Debug-level messages 
+         
+  - MNEMONIC: a short code for the message, indicating what happened
+  - descriptoin: detailed informatoin about the even being reported  
+
+- Syslog Logging Locatoins:
+  - Console Line : Syslog Messages will be displayed in the CLI when connected to the device via the console port. By default, all messages are displayed
+  - VTY lines: Syslog messages will be displayed in teh CLI when connected to the device via Telnet/SSH. Disabled by default
+  - Buffer: Syslog messages will be saved to RAM. By default all messages are displayed. // cmd: #show logging
+  - External server: You can configure teh device to send Syslog messages to an external server.
+    - Syslog Messages = UDP port 514
+   
+- Syslog vs SNMP:
+  - Syslog and SNMP are both used for monitoring and troubleshooting of devices. They are complementry, but ther functinalities are diffrent
+  - Syslog is used for message logging:
+    -  Events that occur within the system are categorized based on facitly/sevierti;y and logged
+    -  Used for system management, analysis, and tryoubleshooting
+    -  Messages are sent form teh devices to the server. The server can't actively pull info from the devices(like SNMP Get) or modify (SNMP Set)
+  - SNMP is used to retrive and organize information about the SNMP managed devices.
+    - IP addresses, current interface status, tempreture, CPU usage, etc.
+    - SNMP servers can use Get to query the clients and Set to modify variables on teh clients.     
+
+
+
+
+
 ## CMD 
 #### DNS CMD
 - (config)#ip dns server :
@@ -132,5 +178,16 @@
   - on the interface facing the client... This configures the router as a dhcp agent.
 
 - (config-if)#ip address dhcp:
-  - on the interface facing the dhcp server... This allows the router to act as a dhcp client.  
+  - on the interface facing the dhcp server... This allows the router to act as a dhcp client.
  
+### Syslog Config:
+
+- (config)#logging console [max_level # or name ///ex.6 = 123456] : config logging to the consle line
+- (config)#logging monitor [max_level # or name ///ex.6 = 123456] : config logging to the VTY lines
+- (config)#logging buffered [size] [max_level # or name ///ex.6 = 123456] : config logging to the buffer
+- (config)#logging [ip_add]: config logging to an external server
+  - (config)#logging trap [max_level # or name ///ex.6 = 123456] : config max level on the external server
+
+
+ - (config)#line console [# /// 0]
+   - (config-line)#logging synchoronouss : This will cause a new line to be printed if your typeing is interrupted by a message 
