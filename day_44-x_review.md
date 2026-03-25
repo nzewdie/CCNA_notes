@@ -141,8 +141,91 @@
    
   - The PCP (Priority Code Point) field of the 802.1Q tag (in the ethernet header) can be used to identiify high/low priority traffic.
     - only with VLAN (802.1q tag)
-  - The DSCP (Differentiated services code point) field of the IP header can be used to identify high/low traffic.  
    
+    - PCP/COS : ***3 bits***
+      - PCP is also known as CoS (Class of Service). Its use is defined by IEEE 802.1p.
+      - it is part of the 802.1q sectoin of the ethernet header
+        - PCP can only be used in trunk links or access links with a voice VLAN 
+     
+    
+      - PCP value meanings : 0-7 (8 bits = 8 values)
+        - 0 = best effort(default) == all regulat traffic; there is no guarnetee that data is delevered or that it meets QoS standard
+        - 3 = critical applicatoins == more important/higher priority; IP phones MARK call signaling traffic as PCP3
+        - 4 = video
+        - 5 = voice == IP phones MARK the actual voice traffic as pcp5
+     
+  - The DSCP (Differentiated services code point) field of the IP header can be used to identify high/low traffic. ***6 bits***
+    - With IPP update4d to DSCP, new standard markings had to be decided upon.
+    - Some of the commoon standard markings:
+      - Default Forawarding (DF) - best effort traffic
+        - The DSCP Marking = 0 
+      - Expedited Forwarding (EF) - low loss/latency/jitter traffic (usually voice)
+        - The DSCP Marking = 46 ; binary = 101 110
+          
+      - Assured Forwaring (AF) - A set of 12 standard values
+        - AF defines 4 traffic classes. All packets in a class have the same priority.
+        - Within each class, there are three levels of drop precedence.
+          - Higher drop precednece = more likely to drop the packets during congestions.
+       
+        - AF Splits the DHCP 6 bits into : first 3 bits for class , next 2 bits for drop precedence , last bit allways = 0
+          - 0 0 0 0 0 0 - > [0 0 0] 0 0 0 = class bits -> 0 0 0 [0 0] 0 =  drop precednece -> 0 0 0 0 0 [0] = allways '0'
+            - With the bits broken up like this, to put classificatoin on a packet you can use AFXY ( x = class value) (y = drop prec value)
+              - EX. : 0 1 0 1 1 0 = AF23 = DSCP 22
+              - Formula to convert from AF value to decimal DSCP value: 8X + 2Y
+            - The highest priority + lowest drop precience (best classificatoin) = AF41 (34)
+            - Lowest priority + Highest drop precience (worst classificaoin) = AF13 (14)
+            - ***highest priority = 4***
+     
+ 
+      - Class Selector (CS) - A set of 8 standard values, provieeds backward compatibiity with IPP
+        - CS is basicly IPP (3bit = 8 values) and PCP valuation. it only uses the first 3 bits of DSCP last 3 set to 0
+       
+    - RFC 4954 : Marking recommendations
+      - Voice traffic: EF
+      - Interactive Video: AF4x
+      - Streaming Video : AF3x
+      - High priority data: AF2x
+      - Best effort: DF
+     
+  - Trust Boundaries
+    - The trust boundary of a network defines where devices trust/don't trust the QoS markings of received messages.
+    - If the markings are trusted, the device will forward the message without changing the markings.
+      - If the markings aren't trusted, the device will change the markings according to the configured policy
+    - If an IP phone is connected to the switchport, it is recommended to move the trust boutdary to the IP phones.
+      - This is done via config on the switch port connnected to the IP phone
+
+
+
+
+- Queuing/ Congestion Management:
+  - An essential part of QoS is the use of muliple queues.
+    - This is where classificaoin plays a role. The device can match traffic based on various factors(DSCP for example) and then place it in the appropriate queue.
+  - However, the device is only able to forward one frame out of an interface at once, so a scheduler is used to decide which queue traffic is forwarded from netxt.
+    - Prioritization allows the scheduler to give certain queues more priority than others
+   
+  - Scheduling:
+    - A common schedualing method is weighted round-robin (CBWFQ).
+      - round-robin = packets are taken form each queue in order, cyclically
+      - Weighted = more data is taken from high priority queues each time the scheuler reaches the queue
+    - CBWFQ (Class-Based weighted FArir Queuing) is a popular method of schduling.
+    - Round-robin scheduling is not ideal for voice/video traffic. round-robin adds delay and jitter because even teh high priority ques have to wait heir turn in the schedulaer
+    
+    -  LLQ (Low latency queuing) designates one (or more) queues as strict priority queues.
+      - This means that if there is traffic in the queue, the scheduler will always take the next packet from that queue until it is empty.
+   
+    - This is very effective for reducing the delay and jitter of voice/video traffic.
+    - However , it has the downside of potentilly starving other queues if there is always traffic in the designated strict priority queue. Policing can help with this.
+
+
+- Shaping and Policing
+  - Traffic shaping and policing are both used to control the rate of traffic.
+  - Shaping buffers traffic in a queue if the traffic rate goes over the configure rate. (nice way)
+ 
+  - Policing drops traffic if the traffic rate goes over the configured rate.
+    - 'burst' traffic over the configured rate is allowed for a short period of time, but this is also policed
+ 
+  - Example: ISP router might place a policing inbound config on the interface connected to the customer router, to only allow for 300mbps connection. The customer could then place a 300mbps shaping outbound config on the same connectoin.   
+     
 
 
 
