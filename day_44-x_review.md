@@ -129,3 +129,29 @@
       - An imporved version, Weighted Random Early Detectoin (WRED), allows you to control which packets are dropped depending on the traffic class.            
  
  
+## Day 47 
+- Classifiatoin:
+  - The purpose of QoS is to give certain kinds of network traffic priority over others during congestions.
+  - Classification organizes network traffic (packets) into traffic classes (categories)
+    - Since the only way to give priorty to certian types of traffic, is to actually idntify which types of traffic to give priority to, classificaion is fundemental to QoS.
+  - There are many methods of classifying traffic. some examples:
+    - An ACL. Traffic which is permitted by the ACL will be given certian treatment, other traffic will not.
+    - NBAR (Network based applicaotion recognitoin) preforms a deep packet inspectoin, looking beyond the Layer 3 and 4 info, up to layer 7 to identify the specific kind of trAFFIC.
+      - In the layer 2 and 3 headers there are specific fields used for this purpose.
+   
+  - The PCP (Priority Code Point) field of the 802.1Q tag (in the ethernet header) can be used to identiify high/low priority traffic.
+    - only with VLAN (802.1q tag)
+  - The DSCP (Differentiated services code point) field of the IP header can be used to identify high/low traffic.  
+   
+
+
+
+
+
+
+
+
+
+
+
+   
