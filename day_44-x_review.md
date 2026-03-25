@@ -26,7 +26,7 @@
     - #show ip nat statistics: shows # of translatiosn, outside/inside interfaces ...etc.
    
     - #clear ip nat * : to clear dynamic entries not static entries 
-# Day 45:
+## Day 45:
 - Dynamic NAT
   - In Dynamic NAT, the router dynamically maps inside local addresses to inside global addresses as needed.
   - An ACL is used to identify which traffic should be translated
@@ -60,4 +60,72 @@
  
   - (config)#ip nat inside source list [acl#] pool [pool_name] overload : Configure PAT by mapping the ACL to the pool and using the overload keyword.
  
-  - (config)#ip nat inside source list [acl#] interface [int_id] overload : Configure PAT to use the routers outside interface as the hosts inside global add {instead of making a pool of addresses}   
+  - (config)#ip nat inside source list [acl#] interface [int_id] overload : Configure PAT to use the routers outside interface as the hosts inside global add {instead of making a pool of addresses}
+ 
+
+
+
+
+ # Day 46/47 QoS (Quality of Service)
+ ## Day 46
+ - IP phones
+   - IP phones use VoIP (Voice over IP) technologies to enable phone calls over an IP network, such as the internet
+   - IP phones have an internal 3-port switch
+     - 1 port is the 'uplink' to the external switch
+     - 1 port is the 'downlink' to the pc
+     - 1 port connects internally to the phone itself
+   - This allwos the pc and the IP phone to share a single switch port. Traffic from the PC passes through the IP phone to the switch.
+   - It is recommened to seperate 'voice' traffic(VoIP) and 'data' traffic by placing them in seprate VLANs
+     - This can be accomplished using voice VLAN
+     - Traffic from the PC will be untagged, but traffic form teh phone will be tagged with VLAN ID
+    
+ - IP Phones/ Voice VLAN cmd:
+   - sw1(config-if)#switchport mode access: make interface an access port
+   - (config-if)#switchport access vlan [vlan#] : set a vlan for traffic on the interface
+   - (config-if)#switchport voice vlan [vlan#]: set a seperate vlan for VoIP traffic.
+  
+   - {even though there are 2 vlans on this interface, it is still an access port because one of them is a voice vlan.
+  
+  - Power over Ethernet (PoE)
+    - PoE allows Power Sourcing Equipment (PSE) to provide power to Powered Devices (PD) over an Ethernet cable.
+    - Typically the PSE is a switch and the PDs are IP phones, IP cameras, wireless access points, etc.
+    - The PSE receives AC power from the outlet, converts it to DC power, and supples that DC power to the PDs.
+    - Since too much electrical current can damage electrical devices, PoE has a process to determine if a connected device needs power, and how much power it needs.
+   
+- QoS (Quality of Service)
+  - QoS is a set of tools used by network devices to apply diffrent treatment to different packets
+  - QoS is used to manage the followind characteristecs of network traffic:
+    - bandwidth
+      - The overall capacity of the link, measured in bits per second
+      - QoS tools allow you to reserve a certain amount of a link's bandwidth for specific kinds of traffic
+        - ex. 20% voice traffic, 30% specific kind of data traffic, 50% all other traffic
+    - Delay
+      - The amount of time it takes traffic to go form source to destination = one-way delay
+      - The amount of time it takes traffic to go form source to destination and return = two-way delay
+    - Jitter
+      - The variatoin in one-way delay between packets sent by the same appliatoin
+      - IP phones have a 'jitter buffer' to provide a fixed delay to audio packets
+    - Loss
+      - The % of packets sent that do not reach their destination
+  - The following standards are recommended for acceptible interactive audio (ie. phone call) quality:
+    - one-way delay : 150 ms or less
+    - jitter : 30 ms or less
+    - Loss : 1% or less
+ 
+  - QoS - Queuing :
+    - If a network device receives messages faster than it can forward them out of the appropriate interface, the messages are placed in a queue.
+    - By default, queued messages will be forwarded in a First In First Out (FIFO) manner.
+      - messages will be sent in the order they are received
+    - if the queue is full, new packtes wil be dropped. This is called tail drop.
+      - Tail drop is harmful because it can lead to TCP global synchronizatoin
+      - When the queue fills up and tail drop occures, all TCP hosts sending traffic will slow down the rate at which they send traffic.
+      - They will all then increase the rate at which they send traffic, which causes congestind , dropped packets, and the proccess repeates itself.
+   
+    - RED (Random Early Detection)
+      - A solution to prevent tail drop and TCP global synchronizatoin.
+      - When the amount of traffic in the queue reaches a certain threshold, the device will start reandomly dropping packets form select TCP flows.
+        - by dropping packets randomly, this avoids global TCP synchronizatoin.
+      - In standard RED, all kinds of traffic are treated the same
+      - An imporved version, Weighted Random Early Detectoin (WRED), allows you to control which packets are dropped depending on the traffic class.            
+ 
+ 
