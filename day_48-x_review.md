@@ -93,4 +93,68 @@
   - User trainig : programs are more formal than usr awarnetss programs
   - Physical access control: protects equipment and data from potential attackers by only allowing authorized users inot protected ares such as network closets or data center floors      
 
+# Day 49 Port Security 
+- Port(interface) security is a security feature of Cisco switches.
+- It allows you to control which source MAC address(es) are allow to enter a switchport.
+- If an unauthorized source MAC address enters the port, an action will be taken
+  - ex. the default actoin is to place the interface in an 'err-disabled' state.
 
+- when you enable port security on an interface with the default settings, one MAC address is allowed.
+  - you can configure the allowed MAC address manually
+  - If you dont configure it manually, the switch will allow the first source MAC address that enters the interface.
+- You can change the maximum number of MAC addresses allowed.
+
+- Why port security:
+  - Port security allows network admins to control which devices are allowed to access the network.
+    - However, MAC address spoofing is a simple task and can make waste of the specific MAC address resetrictoin
+  - Rather port securtiy's ability to limit the number of MAC address allowed on an interface is more useful.
+  - Limiting the number of MAC addresses on an interface can protect against attacks lieke DHCP startvation attacks
+ 
+- Re-enabling an interface after it becomes 'err-disabled:
+  - Manualy: shutdown and then no shutdown the interface
+  - ErrDisable Recovery: set an 'errdisable recovery cause psecure-violation' cmd. after the recovery interval time is up, it will re-enable the interface.
+    - This is useless if you don't remove the device that caused the interface to enter err-disbalesd state.
+   
+- Violatoin Modes:
+  - Shutdown:
+    - basically shutsdown the interface by puting it in err-disabeld state
+    - Generates 1 syslog and/or SNMP message when the interface is disabled
+    - Violaoitn couter is set to 1
+  - Restrict:
+    - Interfcae will not be disabled/shutdown, but will discard traffic from unauthorized MAC addresses
+    - Generates a syslog and/or snmp message EACH time it dettectes an unauthrized MAC
+    - Violatoin couter is incrementented by 1 each time
+  - Protect:
+    - basicly just a 'shell' : discards traffic form unaturhorized MAC address and nothing else.     
+
+
+
+- Sticky secure MAC addresses:
+  - basicly all MAC addresses dynamicly-learned and 'saved' in the running-config. It will not save to the startup-config unless you save the run-config.
+  - cmd: sw port-sec mac-address sticky
+ 
+- MAC address Table:
+  - Secure MAC addresses will be addred to the MAC address table like any other MAC address.
+    - Sticky and Static secure MAC address will have a type of STATIC
+    - Dynamicly-learned secure mac address will have a type of Dynamic
+    - You can view all secure MAC address with 'show mac address-table secure' cmd.  
+ 
+- Port security CMD:
+  - SW1(config-if)# switchport port-security : enables port security on a port/interface
+    - Make sure the switchport mode is set to access or trunk (Staticly), not dynamic auto or desirable
+   
+  - SW1#show port-security interface [int_id]: shows port security data of interface ( port status, vialatoin mode, total mac address, security violatoin count ...etc)
+ 
+  - (config-if)#switchport port-security mac-address [MAC_address] : set the mac address of the allowed traffic
+  - (config-if)#switchport port-security violation [option : [protect][shutdown][restrict]]: to set the violation mode
+ 
+  - (config-if)#sw port-sec aging time [min]: set the aging time
+  - (config-if)#sw port-sec aging type [inactivity | absolute] : config abosolute, mac is rfemoved after certian time, or inactivity 
+  - (config-if)#sw port-sec aging static : by default static mac config will not age out, this cmd wil allow even static MAC to age out
+
+
+  - (config-if)#sw port-sec mac-address sticky : to activete sticky secure Mac addressing 
+
+  
+  - SW1#errdisable recovery cause psecure-violation : to activeate err-disable recovery on port security violations
+  -     
