@@ -116,8 +116,12 @@
 
 ### CMD
 #### Day 29 : FHRP (HSPR)
+
+
 - #show standby:
-  - to see the FHRP config 
+  - to see the FHRP config
+ 
+- ***Make sure to enter [interface vlan [vlan_#]***
 - (config-if)#standby version 2:
   - to activate HSRP v2
 - (config-if)#standby [group#] ip [ip_address of gateway]
