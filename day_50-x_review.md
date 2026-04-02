@@ -44,3 +44,50 @@
       - (config-if)#ip dhcp snooping trust : configures an interface/port to be trusted
     - DHCP Snooping Rate-Limiting:
       - (config-if)#ip dhcp snooping limit rate [messages_per_sec_value]: to set the dhcp rate limiti     
+
+
+
+
+# Day 51 Dynamic ARP Inspection:
+- Dynamic ARP Inspectoin (DAI) is a security fearure of switches that is used to filter ARP messages received on untrusted ports.
+- DAI only filters ARP messages.
+- All ports are untrusted by default:
+  - Typically, all ports connected to other network devices (switches, routers) should be config as trusted, while ports connected to end host remain untrusted.
+
+- DAI can protect against these ARP attacks:
+  - ARP Poisoning (Man-in-the-middle): The attacker will send a gratuitous ARP message using the targets IP address, thus all devices think the attacker is the target.
+ 
+- DAI Operations:
+  - DAI inspects the sender MAC and sender IP fields of ARP messages received on untrusted ports and checks that there is a matching entry in the DHCP snooping binding table
+    - if there is a matching entry, the ARP message is forwarded normally
+    - IF there isn't a matching entry, the ARP message is discarded.
+  - ARP ACLs can be manulally configured to map IP address/MAC addresss for DAI to check
+    - Useful for hosts that dont use DHCP
+  - DAI also supports rate-limiting.
+
+- DAI CMD:
+  - #show ip arp inspection {op: interfaces }: show arp inspection info
+  - SW1(config)#ip arp inspectoin vlan [vlan_#]: To enable DAI on a vlan
+  - (config-if)#ip arp inspection trust: to eneable a trusted port(no DAI needed)
+ 
+  - DAI Rate limiting:
+    - (config-if)#ip arp inspection limit rate [pps_value] {op: [burst interval [seconds]]}: to enable a rate limit
+ 
+  - DAI Optional Checks:
+    - (config)#ip arp inspectoin validate [dst-mac /&|/ ip /&|/ src-mac ] : to inspect other aspects of ARP message like destinaion mac and/or ip and/or source mac
+      - ***you must enter all of the validatoin checks you want in a single command***  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
