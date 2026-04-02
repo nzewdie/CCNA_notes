@@ -111,8 +111,30 @@
       - The focus is speed ('fast transport')
       - CPU-intensive operations such as security, QoS marking/classification, etc. should be avoided at this Layer.
       - Connects are all layer 3. No spanning-tree.
-      - shoud maintain connnectivity throughout the LAN even if devices fail. More redundancy     
-     
+      - shoud maintain connnectivity throughout the LAN even if devices fail. More redundancy
+ 
+- Spine-leaf Architecture:
+  - Data centers used to use a three-tier archeteictier when most traffic in the data center was North-South(traffic moves from end hosts -> internet, and vise versa)
+  - With the precedence of virtual servers, applicatoins are often deployed in a distributed manner (across multiple physical servers), which inreases East-West traffic
+  - Three tier arch led to bottlenecks in bandwids and variable latency in East-west traffic
+  - Spine-leaf Archeticture (aka: Clos archetecture) has become prominent in data centers)
+ 
+  - Spine-leaf arc:
+    - rules:
+      - Every leaf switch(layer2) is connected to every spine switch(layer 2/3).
+      - Evhery spine switch is connected to every leaf switch
+      - leaf switches do not connect to other leaf switches
+      - spine switches do not connect to other spne switches
+      - End hosts only connect to leaf switches
+    - The path taken by traffic is randomly chosen to balance the traffic load among the Spine switches
+    - Every server is seperated by the same number of 'hops'(except those connnected to the same leaf), providing consistent latency for East-West traffic.
+   
+- SOHO Networks:
+  - Small office/Home office (SOHO) refers to the office of a small company, or a small home office with few devices.
+  - Usually a single devie will handle all of the networking needs ; called a home rotuer or wireless router
+    - The one device can serve as a :
+      - router, switch, firewall, wireless access point, and modem 
+
 
 
 
