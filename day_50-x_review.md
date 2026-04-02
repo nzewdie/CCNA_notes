@@ -78,7 +78,41 @@
       - ***you must enter all of the validatoin checks you want in a single command***  
 
 
+# Day 52 LAN Architectures:
+- Common Terminologies:
+  - Star: when several devices all connect to one central device we can draw them in a 'star' shape like below, so this is often called a 'star topology'.
+  - Full Mesh: When each device is connected to each other device.
+  - Partial Mesh: when some devices are connected to each other, but not all
 
+- Two-Tier Campus LAN Design:
+  - The two-tier LAN design consists of two hierarchical layers:
+    - Access Layer(layer 2 switches):
+      - The layer that end hosts connect to
+      - Typically access layer switches have lots of ports
+      - Qos marking is typically done here
+      - Security services like port security, DAI, etc are typically performed here
+      - switchports might be PoE-enabled for wireless APs, IP phones, etc 
+    - Distribution Layer (multilayer swithces) [sometimes called aggregation layer]:
+      - Aggregrates connectes from the Access Layer switches
+      - typically is the border between Layer 2 and Layer 3
+      - connects to services such as internet, wan, etc. ***in a two-tier design***
+  - It is also called a 'collapsed core' design because it omits the Core layer found in the 3 tier design
+ 
+- Three-Tier Campus LAN Design:
+  - In large LAN networkk with many distrubutan layers, the number of connectes between distriiubual layers grow rapidly.
+  - To help scale large LAN networks, you can add a Core layer.
+    - Cisco recommends adding a core layer if more than 3 distribution layers in a single location.
+ 
+  - The three tier LAN design consits of three hierarchical layers:
+    - Access Layer
+    - Distributan Layer
+    - Core Layer:
+      - Connects Distribution Layers together in large LAN networks
+      - The focus is speed ('fast transport')
+      - CPU-intensive operations such as security, QoS marking/classification, etc. should be avoided at this Layer.
+      - Connects are all layer 3. No spanning-tree.
+      - shoud maintain connnectivity throughout the LAN even if devices fail. More redundancy     
+     
 
 
 
