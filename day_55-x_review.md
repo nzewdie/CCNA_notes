@@ -84,7 +84,22 @@
   - Distribution:
      - Most wireless networks are mainly used to connect wireless clients to the wired network infrastucture.
      - In 802.11, the upstream wired network is called the DS (Distribution System)
-     - Each wireless BSS or ESS is mapped to a VLAN in the wired network           
+     - Each wireless BSS or ESS is mapped to a VLAN in the wired network
+     - It is possible for an AP to provide multiple wireless LANs, each with a unique SSID.
+     - Each WLAN is mapped to a seperate VLAN and connected to teh wired network via a trunk.
+     - Each WLAN uses a unique BSSID, usually by incrementing the last digit of teh BSSID by one.
+   
+   - Aditinal AP operational Modes:
+     - Repeater : An AP in repeater mode can be used to extend the range of a BSS.
+       - The repeater will simply retruansmit any signal it recieves form the AP.
+       - A repeater with a single radio must operate on the same channel as the AP , but this can drastically reduce the overall throughput on the channel.
+       - A repeater with two radios can receive on one channel, and then retrasmit on another channel.
+     - Workgroup bridge (WGB): Ooperates as a wireless client of another AP, and can be used to connect wired devices to the wireless network.
+       - in the example below, PC1 does not have wireless capabilites, and also does not have access to a wired connectoin to SW1.
+       - PC1 has a wired connection to the WGB, which has a wireless connectoin to the AP.
+     - Outdoor Bridge: can be used to connect networks over long distances without a physical cable connecting them.
+       - The APs will use sepcialiezed antennas that focus most of the signal power in one direciton, wich allows the wireless connection to be made over longer distances than normal.
+       - The connection can be point-to-point as in the diagram below, or point-to-multipoint in which muliple sites connect to one central site.            
    
  
 
