@@ -102,8 +102,42 @@
       - This is basicly any combonation of the other 3 deployment types
       - ex. a privite cloud which can offload to a public cloud when necessary.  
 
+- Containers:
+  - Containers are software packages that contain an App and all dependencies for the contained App to run.
+    - Multiple Apps can be run in a single container, but this is not how many containers are usually used
+  - Containers run on a Container Engine(ie. Docker Engine)
+    - The contianer engine is run on a host OS (usually Linux)
+  - Containers are lightweight(small in size) and include only dependinceis required to run the specific App.
+  - A Container Orchestrator is a software platform for automating the deployment, managemtn, scalling etc. of container.
+    - Kubernetes (origninally designed by Google) is the most popular contianer orchestratoer
+    - Docker Swarm is a Docker's container orchestriaon tool
+  - in small numbers manual operaion is possible, but large-scale systems (ie. with Micorservices) can require thousandof contianers.
+ 
+  - VMs vs Containers:
+    - VMs: can take minutes to boot up as each VM runs its own OS
+    - containers: cna boot up in milisecons
+   
+    - VMs take up more disk space and use more CPU/RAM resources
+    - Contianers use very little disk space and sue much fewer CPU/ RAM
+   
+    - VMs: are portable and can move between physical systmes
+    - Contianers: are more protable
+   
+    - VM are isolaged because each VM runs its own OS (Better security and more fault tolerant)
+    - Contians are less isolated because they all run on the same OS. 
 
 
+- VRF (Virtual Routing & Forwarding):
+  - VRF is used to devide a single router into multiple virtual routers. Similar to how VLANS work on switches
+  - It does this by allowing a router to build muliple seperate routing tabels.
+    - Interfaces(Layer 3 only)& routes are configured to be in a specific VRF (aka VRF instance)
+    - Router interfaces, SVIs & routed ports on a multilayer switches can be configured in a VRF
+  - Traffic in one VRF cannon be forwarded out of an interface in another VRF
+  - VRF is commonly used to facilite MPLS.
+    - the kind of VRF we are taling about is VRF-lite (VRF without MPLS)
+  - VRF is commonly used by service providers to allow one device to carry traffic from mulitiple customers.
+    - Each customer's traffic is isolated from the others
+    - Customer IP addresses can overlap without issues.  
 
 
 
