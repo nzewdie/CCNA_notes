@@ -77,15 +77,16 @@
       - Data traffic is not sent to the cloud. it is sent directly to the wired network like when using autonomous APs. Only managment/control traffic is sent to the cloud.
      
 
-- WLC Deployments
-  - In a split-MAC architecture, there are four main WLC deployment models
-    - Unifed: The WLC is a hardware appliance in a central locatoin of the network :: Most APs on one WLC
-    - Cloud-Based: The WLC is a VM running on a server, usually in a private cloud in a data center. NOT SAME AS CLOUD-BASED AP ARCHITECURE 
-    - Embeded: The WLC is integrated within the switch
-    - Mobility Express: The WLC is integrated within an AP ::: Least APs on one WLC
+  - WLC Deployments
+    - In a split-MAC architecture, there are four main WLC deployment models
+      - Unifed: The WLC is a hardware appliance in a central locatoin of the network :: Most APs on one WLC
+      - Cloud-Based: The WLC is a VM running on a server, usually in a private cloud in a data center. NOT SAME AS CLOUD-BASED AP ARCHITECURE 
+      - Embeded: The WLC is integrated within the switch
+      - Mobility Express: The WLC is integrated within an AP ::: Least APs on one WLC
 
 
-
+# Day 57 Wireless Security
+- 
 
 
 
