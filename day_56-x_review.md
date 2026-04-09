@@ -1,0 +1,15 @@
+# Day 56 Wireless Architectures
+- 802.11 (Wireless LAN) Frame Format:
+  - Frame control(2 bytes): provides information such as the message type and subtype
+  - Duration/ID(2 bytes): Depending on the message type, this field can indicate:
+    - the time (in microseconds) the channel will be dedicated for transmissoin of the frame.
+    - and identifier for the associaion (connection)
+  - Addresses(6 bytes each): Up to four address can be present in an 802.11 frame.
+     - Destination Address (DA): Final recipient of the frame
+     - Source Address (SA): Original sender of the frame
+     - Receiver Address (RA): Immediate recipient of the frame
+     - Transmitter Address (TA): immediate sender of the frame
+   - Sequence Control(2 Bytes): Used to reassemble fragments and eliminate duplicate frames
+   - QoS Control(2 bytes): Used in QoS to prioritize certain traffic
+   - HT (High Throughput)(4 bytes) Conrol: Added in 802.11n to enable High Throughput operations
+   - FCS(Frame check sequecne)(4bytes) same as ethernet frame, used to check for errors.   
