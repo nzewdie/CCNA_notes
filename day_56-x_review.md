@@ -86,10 +86,116 @@
 
 
 # Day 57 Wireless Security
-- 
+- Because wireless signals are not contained within a wire, any device within range of the signal can recive the traffic.
+- In wired networks, traffic is often only encrypted when sent over an untrusted network such as the internet
+  - In wireless networks, it is very important to encrypt trafic sent between the wireless clients and the AP.
+
+- Authentication:
+  - All clients must be authenticated before they can associate with an AP
+  - In a corporate setting, only trusted users/devices should be given access to the network
+    - a seperates SSID which does't have access to the corporate network can be provided for guest users
+  - Ideally, clients hsoudl also authenticate the AP to avoid associating with a malicious AP.
+  - Mulitiple ways to authenticate:
+    - Password
+    - Username/password
+    - Certificates
+      
+  - Authenticatoin Methods (Varifying the identity of a device/user):
+    - Open Authenticatoin:
+      - 1/2 orginal 802.11 standard options. NOT SECURE
+      - Client send an autetnicatoin request, and the PA accepts it. = no secure
+      - Can be combines with other methods of authenticatoin (ex. starbucks wifi)
+    - WEP (Wired Equivalent Privacy)
+      - 2/2 orginal 802.11 standard optoins. NOT SECURE
+      - for encrytpoin, WEP uses the RC4 algorithm, WEP is a 'shared-key' protocol , requries sender and recivevers to have the same key
+      - Challenge phrases are sent only by the AP, which the client needs to encrypt using the shared key, then send it back to the AP to confirm/match
+
+    - EAP (Extensible Authenticaion Protocol)
+      - EAP is an authenticaoin framework
+      - EAP is integrated with 802.1x, which provides port-based network access control
+      -  Methods 
+        - LEAP (Lightweight EAP)
+          - Clients mus provide a username/password to authenticate
+          - In addition, mutual authenticaoin is provided by both the client and server sending a challenge prhrase to each other.
+          - Dynamic WEP keys are used, meanign that the WEP keys are changed frequently
+          - Still vulnerabel and should not be used anymore 
+        - EAP-FAST(EAP Flexiable authenticaoin via secure tunneling)
+          - Consists of three phases:
+            - A PAC (Protected access creditnal) is generated and passed form the server to the client
+            - A secure TLS tunnel is established between the client and authenticaoin server
+            - Inside of the secure TLS tunnel, the client and server communcate further to authticate/authorize the client.  
+        - PEAP(Protected EAP)
+          -  Instead of a PAC, PEAP uses a digital cetificate which the server provides the client to authenticate itself(server).
+          -  It still requres the TLS tunnel to authenticate the client and to send traffic.
+        - EAP-TLS(EAP Transport Layer Security)
+          - Requres not only the Server to have a digital certificate, but also the AP and every single client
+          - Although it is the most secure wireless authenticatoin method, it is more difficult to implement than PEAP because very client  device needs a certificate
+          - Since client and server have athenticated each other, the TLS tunnel is only used to exchencage encryptoin key information. 
+   
+  - 802.1x:
+    - Is used to limit network access for clients connected to a LAN or WLAN unitl they athenticate
+    - There are three main entities in 802.1X:
+      - Supplicant: The device that wants to connect to the network
+      - Authenticator: The device that provides access to the network
+      - Authenticatoin Server (AS) : The device that receives client credentials and permits/denies access.
+    - Supplicant and Authentictor use an Open Authenticaoitn to communicate (ONLY EAP Authenticaotin messages)
+    - EAP Authenticatoin is then done by the AS and Supplicant via Authenticator
+   
+
+     
+- Encryption:
+  - Traffic sent between clients and APs should be encrypted so that it can't be read by anyone except the AP and the client
+  - There are many possible protocols that can be used to encrypt traffic
+  - All devices on the WLAN will use the same protocol, but each client will use a unique encryption/decryption key so that other devices can't read its traffic.
+  - A 'group key' is used by the AP to encrypt traffic that it want to send to all of its clients. All clients Keep this key onces associated.
+- Integrity:
+  - Integrity ensures that a message is not modified by a third-party. The message that is sent by the source host should be the same as the message that is recived by the destinaton host.
+  - A MIC (Message Integrity Check) is added to messages to help protect thier integrity
+  - Process:
+    - Sender calculates a MIC and attaches to message
+    - Sender encryptes messages (including the MIC) and sends the frame
+    - The recipeent decrytps the message, and independtly cacluates the MIC from the message
+    - If MIC's match = keep frame/packet /// if they dont match = discard frame  
+
+
+- Encryptoin & Integrity Methods:
+  - TKIP (Temporal Key Integrity Protocol):
+    - Was built as a temperary solutoin for WEP(After it was found to be vulnerabel) until new standard and new hardware were created.
+  - CCMP (Counter/CBC-MAC Protocol)
+    - It is used in WPA 2// old hardware might not be able to use CCMP
+    - CCMP uses two diffrent alogrithms to provide encrypton an MIC
+      - AES (Advanced Encrytpoin Standard)  Counter mode:  encryptoin
+        - MOST secure encrypoin protocol currently avalible
+      - CBC-MAC (Cipher Blcok chaining message authenticaotin code) : is used as a MIC to ensures integrity of messages
+  - GCMP (Galois/Counter Mode Protocol):
+    - Uses AES counter mode for encrypion
+    - GMAC for MIC
+    - Used for WPA3
+   
 
 
 
+ - WiFi Protected Access:
+   - The Wifi alliance has developed three WPA certificatoins for wireless devices:
+     - WPA:
+       - TKIP (Based on WEP) Provides encryptoin/MIC
+       - 802.1x Authtincatoin or PSK 
+     - WPA2
+       - CCMP provides encrytopion/MIC
+       - 802.1x Authtincatoin or PSK  
+     - WPA3
+       - GCMP = encryptoin/MIC
+       - 802.1x Authtincatoin or PSK
+       - Also:
+         - PMF (Protected Mangement Frames), protecting 802.11 managemtn frames form eavesdropping/frogging
+         - SAE (Simultaneous Authenticatoin of Equals), protects the four-way handshake when using personal mode authenticaoin
+         - Forward secrecy prevents data form being decrypted after it ahs been trasmitted over the air. So, an attacker can't capture wireless frames and then try to decrypt them later.  
+   - To be WPA-certified, equipment must be tested in authorized testing labs
+   - All of the above support two authenticatoin modes:
+     - Personal Mode: A pre-shared key (PSK) is used for authenticatoin. When you connect to a home wifi network, enter the password an are authneticated, that is personl mode.
+       - a four-way handshake is used for authenticatoin, and the PSK is used to generate encryptoin keys. PSK not sent over the air.
+     - Enterprise mode: 802.1X is used with an authenticaoin server (RADIUS server)
+       - Any EAP method can be used.      
 
 
 
