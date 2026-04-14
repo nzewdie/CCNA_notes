@@ -125,9 +125,92 @@
 - Types of ML (Machine Learning)
   - Supervised learning
     - The model is trained on labeled data, where the correct anser are provided, to make predictions or classifications on new data
+    - Trains the model on a labeled dataset:
+      - Each input provided to the model for training has a corrispoding label
+      - By examining these labeled examples, the model learns the relationship between the data and teh given label.
+    - Advantgages vs disadvantages:
+      - Advantages:
+        - Highely accurate when labeld data is avalible
+        - Strightforward to understand and implement
+      - Disadvantages:
+        - Requires large, labeled datasets, which can be expensive and time-consuming to create
+        - output is limited to the labels in the training data    
   - Unsupervised learnign:
     - The model is given unlabeld data and tasked with finding patterns, relationships, or grouping within the data.
+    - Trains the model on an unlabeled dataset:
+      - no predefined labels are provided
+      - The model can discover patterns, strustures, or relationships within the data (without human supervision)
+        - It groups (clusters) simmilar data points based on shared features
+    - Advantages:
+      - No need for labeled data
+      - Reveals hidden patterns
+    - Disadvantages:
+      - Interpretations and labeling of the results is required
+      - less accurate      
   - Reinforced learning
     - The model learns by interacting with an environment, reciving rewards or penerlite4s based on its actions to maximize its preformaionce over time
+      - The model learns to take action that achieve the highest reward or best outcome
+    - How it works:
+      - The model ( called an agent) interacts with an environment.
+      - It takes an action and receives feedback (reward or penelty)
+      - Over time, it learns which actoins lead to the best results
+    - Applicatoins include:
+      - Self-driving cars: Learning how to navvigate safely by trail and error
+      - Game AI, and Robotics
+    - Advantages:
+      - capable of learning complex behaviors
+      - adapts to dynamic environemtns
+    - Disadvantages:
+      - Resource intensive
+      - Ris of suboptimal learnign if the reward system isn't properly designed      
   - Deep learning
-    - A speciliezed subset of ML that uses mulit-layered neural networks to handle large datasets and perform complex tasts like image recognition and natural languge proccessing.     
+    - A speciliezed subset of ML that uses mulit-layered neural networks to handle large datasets and perform complex tasts like image recognition and natural languge proccessing.
+    - advantages:
+      - Deep learning excels at handling large, unstructured datasets like images, audio, and text
+      - Achieves state-of-the-art performance in tasks like image recognitoin, natural language processing (NLP) and auto driving
+    - Disadvantages:
+      - Resource intesnsive
+      - The model can be a 'black box', making it difficult to interpret how it arrives at its decisions.
+     
+- Predictive and Generative AI:
+  - Predictive AI:
+    - Analyzes historical data to forcast future outcomes, trends, or events
+      - The model idengifiys patterns and correlations in past data
+      - the learned patterns are applied to make predictions
+    - Applicatoins:
+      - Network security: Detecting anomaleis that might indicate a potential threat or failure.
+      - Traffic Management: Predicting congestion based on historical and real-time traffic data.
+    - Advantages:
+      - Imporves decision-making by providing actionable insights
+      - Detects potential problems before they occur (ex., netowrk issues or severe weather)
+    - Disadvantages:
+      - Requires high-quality, relevant historical data
+      - Accuracy depends on how well the patterns in past data generaize to new scenarios
+ 
+  - Generative AI:
+    - Learns patterns from existing data and creates new content such as text, images, and audio
+      - it focuses on producing outputs that resermbele the input that it was trained on
+    - Applicatoins:
+      - Text gen: ChatGPT, copiot, gemini
+      - Image gen : midjouney, dall-e
+      - video gen: Sora (OpenAI), Veo 2 (google)
+    - Advantages:
+      - Greate for creative tasks where human input is limited or time-consuming
+      - Enables automation of content creation across various fields
+    - Disadvantages:
+      - risk of misuse (ex. deepfakes, plagerism)
+      - Generateive content is only as good as the quality of the training material
+      - Hallucinaions
+ 
+  - ***IN NETWORKING***
+    - Predictive AI:
+      - Traffic forcasting: predict network traffic patterns to optimize bandwidth allocatoin and prevent congestoin.
+      - Secuirty threat detectoin: Identify anomalies or suspicious patterns in real-time to mitigatge potential security threats
+      - Predictive maintance: Anticipate hardware failures by analyzing historical and current perforamnce data, reducing downtime
+    - Generateive AI:
+      - Network documantation: Generate documanetatoin about netowrk config, policy, etc.
+      - Config genteartoin: automatically genrate config for network devices based on desired polices and requirements
+      - Network design: suggest optimized network layouts or modificattions tailored to specify business needs and workloads.
+      - troubleshooting: producse solutoins or diagnostics based on log files or error messages to resolve issus efficently
+      - script generation: automatically generate network automation scirpts (ex. python scritps to config network devices)
+    
