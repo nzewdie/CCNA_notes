@@ -197,6 +197,28 @@
      - Enterprise mode: 802.1X is used with an authenticaoin server (RADIUS server)
        - Any EAP method can be used.      
 
+# Day 58 Wireless Configuration
+- Extra:
+  - DHCP optoin 43 : can be used to tell the APs the IP address of their WLC. This is especailly neccessary if the APS and WLC are not in the same subnet
+    - If in same subnet, WLC will hear the APs broadcast CAPWAP discorvery messages.
+- WLC Ports/Interfaces :
+  - WLC ports are the physical ports that cables connnect to.
+  - WLC interfaces are the logical interfaces within the WLC (ie. SVIs on a switch)
+  - WLCs have a few diffrent kids of ports:
+    - Service Port: A dedicated management port. Used for out-of-band management. Must connect to a switch access port because it only supports one VLAN. This port can be used to connect to a the device while it is booting, preform system recovery, etc.
+    - Distribution system port: These are the standard network ports that connect to the 'distributoin system' (wired network) and are used for data traffic. These ports usually connect to switch turnk ports, and if mulitiple distritubtion prots are used they can form a LAG.
+    - Console port: This is a standard console port, either RJ45 or USB
+    - Rdundeancy port: This port is used to connect to another WLC to form a high avalibility (HA) pair.
+  - WLCs have a few diffrent kinds of interfaces:
+    - Management interface: Used for managemtn traffic such as Telnet, SSH, HTTP , HTTPS, RADIUS authenticatoin, NTP, Syslog, etc. CAPWAP tunnels are also formed to/from the WLC's managemtn interface
+    - Reducndancy managment interface: When two WLCs are connected by their redundancy ports, one WLC is 'acitve' and the other is 'standby'. This interface can be used to connect to and manage the 'standby' WLC.
+    - Virtual interface: This interface is used when communication with wireless clients to relay DHCP request, perform client web authenticatoin, etc.
+    - Service port interface : if the service port is sued, this interface is bout to it and used for out-of-band mangement
+    - Dynamic Interface: These are the interfaces used to map a WLAN to a VLAN. For example, traffic form the 'internal' WLAN will be sent to the wired network from the WLC's internal dydnamci interface.
+   
+- QoS settings Optons:
+  - Platinum (Voice), Gold (Video), Silver (Best Effort), Bronze (background)
+- CPU ACLs are used to limit access to the CPU of the WLC. This limits which devices will be able to connect to the WLC via Telnet/SSH, HTTP/HTTPS, retrive SNMP info from the WLC, etc.
 
 
 
