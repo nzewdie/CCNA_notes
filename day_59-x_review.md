@@ -1,0 +1,82 @@
+# Day 59 Network Automation
+- Network AUthomation Benifits:
+  - Human error is reduced
+  - Netowrks become more scalable
+  - Network-wide policy compliance can be assured
+  - The imporved efficency of network operates reduces the opex (operating expenses)
+- There are various tools/methods that can be sued to automate tasks in the network:
+  - SDN (Software-Defined Networking)
+  - Ansible
+  - Puppet
+  - Python Scripts
+
+- Routers vs. Switches(layer2):
+  - Routers:
+    - it forwards messages betowrk networks by examining info in the Layer 3 header
+    - It uses a routing protocol like OSPF to share route info with other routers and build a routing table
+    - It uses ARP to build an ARP table, mapping IP addresses to MAC addresses
+    - It uses Syslog to keep logs of events that occur
+    - It allows a user to connect to it via SSH and manage it
+  - Switch:
+    - It forward messages within a LAN by examining info in the layer 2 header
+    - it uses STP to ensure there are no layer 2 loops in the network
+    - it builds a MAC address table by examining the source MAC address of frames
+    - it uses Syslog to keep logs of events that occur
+    - it allows a user to connect to it via SSH and manage it
+
+- The various functions of network devices can be logicaly divided up (categorized) into planes:
+  - Data Plane:
+    - All tasks involved in forwarding user data/traffic from one interface to another are part of the data plane
+    - A router receives a message, looks for the most specific matching route in its routing table, and forwards it out of the apporoprate interaface to the next hop.
+      - it also de-encapsulates the original layer 2 header, and re-encapsulates with a new header destined for the next hops MAC address.
+    - A switch receives a messge, looks at the destination MAC address, and forwards it out of the appropriate interface (or floods it).
+      - This includes functions like adding or removing 802.1q VLAN tags.
+    - NAT (changing the src/dst addresses before forwarding) is part of the data plane
+    - Deciding to forward or discard messages due to ACLs, port security, etc. is part of the data plane.
+    - The data plane is also called the 'forwarding plane'
+  - Control Plane:   
+    - How does a device's datga plane make its forwarding decisions?
+      - routing table, MAC address table, ARP table, STP, etc.
+    - Functions that build these tables (and other functions that influence the data plane) are part of the control plane
+    - The control plane controls what the data plane does, for example by building the router's routing table.
+    - The control plane performs overhead work. ex:
+      - OSPF itself doesn't forward user data packets, but it informas the data plane about how packets should be forwarded.
+      - STP itself isn't directly involved in the process of forwarding frames, but it informs the data plane about which interfaces should and shouldn't be used to forward frames
+      - ARP messages aren't user data, but they are used to build an ARP table which is used in the process of forwarding data.
+    - In traditional networking, the data plane and control plane are both distributed. Each device has its own data plnae and its own control plane. The planes are 'distributed' throught the network. 
+  - Management Plane:
+    - Like the control plane, the management plane performs overhead work.
+      - However, the management plane doesn't direclty affect the forwarding of messages in the data plane.
+    - The management plane consists of protocols that are used to manage devices.
+      - SSH/Telnet, used to connect to the CLI of a device to configure/manage it
+      - Syslog, used to keep logs of events that occur on the device
+      - SNMP, used to monitor the operates of the device
+      - NTP, used to manage accurate time on the device.
+     
+  - Specialized Hardware:
+    - The operations of the Management and contorl plane are usually manged by the CPU.
+    - However, this is not desireable for data plane operations because CPU processing is slow (relitivley speaking)
+    - Instead, a specialiezed hardware ASIC (Application-Specific integrated Circuit) is used. ASICs are chips built for specific purposes.
+    - Using a switch as an example:
+      - When a frame is received, the ASIC is resposibel for the switching logic.
+      - The MAC address table is stored in a kind of memeory called TCAM (Ternary Content-Addressabel Memory)
+        - MAC address table is also called the CAM table
+      - The ASIC feeds the destination MAC address of the frame into the TCAM, which returns the matching MAC address table entry.
+        - The frame is then forwarded out of the approptirate interface
+    - Modern rotuers also use a similar hardware data plane: an ASIC designaed for forwarding logic, and tables sotred in TCAM
+    - Simplified summary:
+      - When a device receives control/management traffic (destined for itself), it will be processed in the CPU.
+      - When a device shoudl pass through the device, it is process by the ASIC for maximum speed.
+ 
+- Software-Defined Networking(SDN):
+  - Software-Defined Networking (SDN) is an approach to networking that centrilizes the control plane into an applicaotin called a controller.
+    - simmilar to a Wireless LAN Controler in a WLAN.
+  - SDN is also called Software-defined architecture (SDA) or Controler-Based Networking
+  - Traditional control planes use a distributed architecture.
+    - For example, each router in the network runs OSPF and the routers share routing informatoin and then calculate their preferred routes to each destinatoin.
+  - an SDN controller centrilizes control plane functions like calculating routes.
+    - That is just an example, and how much of the control plane is centrilized varies greatly
+  - The controller can interact programmaticlaly with the network devices useing APIs (Application programming interface).
+
+- Southbound Interface (SBI)            
+
