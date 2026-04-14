@@ -1,4 +1,7 @@
 # Day 59 Network Automation
+### Part 1 & 2
+
+## Part 1
 - Network AUthomation Benifits:
   - Human error is reduced
   - Netowrks become more scalable
@@ -115,3 +118,16 @@
     - However, APIs allow third-party applications to interact with the controller, which can be very powerful.
   - EXTRA:
     - Although SDN and automation aren't the same thing, the SDN architecture greatly facilitates the automation of various tasks in the network via the SDN controller and APIs         
+
+
+## Part 2
+### AI and Machine Learning
+- Types of ML (Machine Learning)
+  - Supervised learning
+    - The model is trained on labeled data, where the correct anser are provided, to make predictions or classifications on new data
+  - Unsupervised learnign:
+    - The model is given unlabeld data and tasked with finding patterns, relationships, or grouping within the data.
+  - Reinforced learning
+    - The model learns by interacting with an environment, reciving rewards or penerlite4s based on its actions to maximize its preformaionce over time
+  - Deep learning
+    - A speciliezed subset of ML that uses mulit-layered neural networks to handle large datasets and perform complex tasts like image recognition and natural languge proccessing.     
