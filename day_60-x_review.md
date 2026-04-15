@@ -86,4 +86,26 @@
 
 
 - REST:
-  -  
+  - REST stands for Representational State Transfer
+  - REST APIs are also known as REST-based APIs or RESTful APIs
+    - REST isnt a specfic API. Instread, it describes a set of rules about how the API should work
+  - The six constraints of RESTful architecture are:
+    - Uniform interface
+    - Client-server
+      - REST APIs use a client-server architecture.
+      - The client uses API calls (HTTP requests) to access the resources on the server.
+      - The seperation between the client and server means they can both change and evolve independently of each other.
+        - When the client application changes or the server applicatoin changes, the interface between them must not break. 
+    - Stateless
+      - REST APIs exchanges are stateless
+      - This means that each API exchange is a seperate event, independent of all past exchanges between the client and server.
+        - The server does not store information about previous requests form teh client to determine how it should respond to new requests it makes.
+      - TCP is an example of a stateful protocol
+      - UDP is an exmmple of a stateless protocol  
+    - Cacheable or non-cacheable:
+      - REST APIs must support caching of data.
+      - Caching refers to storing data for future use.
+        - This improves performance for the client and reduces the load on the server.
+      - Not all resources have to be cacheable, but cacheable resources MUST be declared as cacheable.  
+    - Layered system
+    - Code-on-demand (optoinal)  
