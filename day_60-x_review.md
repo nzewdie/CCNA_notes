@@ -108,4 +108,72 @@
         - This improves performance for the client and reduces the load on the server.
       - Not all resources have to be cacheable, but cacheable resources MUST be declared as cacheable.  
     - Layered system
-    - Code-on-demand (optoinal)  
+    - Code-on-demand (optoinal)
+ 
+- REST API Authentication:
+  - REST APIs use various types of authenticatoin to verify client identity and secure access to resources.
+    - These are also called methods or schemes
+  - Types of REST API authenticatoin:
+    - Basic authenticatoin:
+      - Basic authenticatoin includes a username and password in the HTTP headers of each API request for authenticatoin.
+      - These credentials are encoded in Base64 format but not encrypted.
+        - Always use HTTPS(TLS) for security.
+      - The username/password are sent in the format username:password, encoded in Base64
+      - Adv vs Disadv
+        - Advantages:
+          - Simple and easy to implement
+        - Disadvantages:
+          - Since credetnials are sent in every request, attackers could steal them if the connnectoin is not properly secured.
+          - Even if using HTTPS for encryption, relying solely on a username/password combinatoin isn't praciculartly secure.     
+    - Bearer authenticatoin:
+      - uses a token instead of a username/password.
+        - the client first obtains a token by authenticating with an authorizatoin server.
+          - This can be done using Basic Authenticatoin or another method.
+        - For each API call, the client includes the token in the HTTP Authorizatoin header
+      - The term bearer means that anyone who possesses the token can use it.
+        - if an attacker steals the token, they can make API calls as if they were the legitimate user.
+        - To mitigatge aginst this, tokens expire after a set period of time.
+      - Adv vs disadv
+        - Advantages:
+          - More secure than Basic authenticatoin
+          - Tokens expre, so a stolen token will only be temporarily valid
+        - Disadvantages:
+          - if a token is stolen, the attacker can access the API until it expires.
+          - Tokens need to be refreshed perodically, adding extra complexity to implement
+          - Should only be used with HTTPS       
+    - API key authenticatoin:
+      - uses a static key issued by the API provider
+        - The client uses this key in each API call for authenticatoin
+        - Unlike bearer tokens, the API key is static and remains valid until revoked.
+      - API keys can be sent in:
+        - HTTP authorizatoin header ( Recommened)
+        - Part of URL:
+          - not recommened. URL are often logged by web servers, proxies, browsers, etc.
+        - Cookie
+      - Adv vs disadv
+        - Advantages:
+          - Easeir to implement than Bearor authenticatoin ( no need to refresh tokens)
+          - Good for tracking API usage. Often used by cloud services and third-party APIs
+        - Disadvantages:
+          - if stolen, the key grants full access until revoked
+          - API keys must be rotated manually to maintain security, whereak tokens expire automatically.       
+    - OAuth2.0:
+      - is a secure authenticatoin framework that is widley used in modern web applications.
+        - It proviedes access delegatoin, granting third-party applicaions limited access to resources on behalf of the resource's owner.
+          - There is no need to share the resource owner's credentials with the third party
+      - Examples of OAuth2.0:
+        - Logging in with Google:
+          - Many websites and apps offer the option to log in using your Google account.
+        - Connecting apps to social media accounts
+        - Calendar integration
+      - The OAuth2.0 authenticatoi/authorization process consists of six steps:
+        - The client app requests authorizatoin form the resource owner (you) to access the resource (your Google Calender data)
+        - The reserouce owner grants authorizatoin by logging into their accoutn ( e.g., Google account) and giving permission
+        - The client app exchanges the authorizatoin grant for an access token from the auth server
+        - The auth server provides an access token to the clinet app
+        - the clinet app sends the access token to the resource server (e.g., googles server hosting calendar data) to request the resource
+        - The resouce sever validates the access token and provides the requested resource (calendar data) to the client app
+      - The access token granted in step 4 functoins just liek the token used in bearer authenticatoin
+        - it grants access to the specified resource within the appropriate scope of access (e.g., read-only access)
+        - Acces tokens expire after a short period, but OAuth2.0 uses refresh tokens (granted by the auth server) to obtain new access tokens without requiring the user to log in everytime.       
+    
