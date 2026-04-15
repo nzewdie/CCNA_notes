@@ -16,5 +16,19 @@
     - boolean
     - null
   - JSON also has two 'structured' data types:
-    - object : is an unorderd list of key-value pairs (varibles)
-    - array 
+    - object (aka dictionary): is an unorderd list of key-value pairs (varibles).
+      - Objects are surrounded by curley brackets {}.
+      - The Key is a string
+      - The Value is any valid JSON data type ( primitive or strucutred)
+      - The Key and value are seperated  by a colon : .
+      - If there are muliple key-value pairs, each pair is seperated by a comma
+    - array : is a series of values seperated by commas
+      - not key-value pairs
+      - the values don't have to be the same data type 
+- XML (Extensible Markup Languague) was developed as a makrup languge, but is now used as a general data serialization language. ex. HTML
+  - format : <key>value</key>
+- YAML (YAML Aint Markup Langugue)
+  - Used by the network automation tool Ansible
+  - YAML is very human-readable
+  - Whitspace is significant
+  - key values = key:value  
