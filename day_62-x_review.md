@@ -43,3 +43,37 @@
       - Cisco TrustSec(CTS) provides policy control (QoS, secuity policy, etc).
       - VXLAN provides the data plane of SD-Access     
 
+- Cisco DNA Center:
+  - Cisco DNA Center has two main roles:
+    - The SDN controller in SD-Access
+    - A network manager in a traditional network(non-SD-Access)
+  - DNA Center is an applicatoin installed on Cisco UCS server hardware.
+  - It has a REST API which can be used to interact with DNA center.
+  - The SBI supports protocols such as NETCONF and RESTCONF (as well as traditional protocols like Telnet, SSH, SNMP)
+  - DNA Center enables intent-based networking (IBN)
+    - The goal is to allow the engineer to communicate their intent for network behavior to DNA Center, and then DNA Center will take care of the details of the actual configurations and policies.
+  - DNA Center allows engineer to specify the intent of the policy ( this gorup cant communicate with this gorup, this group only has acces to this server ..etc) an DNA center will take care of the exact details of implelmenting the policy.
+ 
+
+
+
+- DNA center vs Traditional Network Managment
+  - Traditional :
+    - Devices are confiugred one-by-one via ssh or console
+    - Devices are manually configure via console connection before beign deployed
+    - Configureateoins and polices are manges per-devcice ( distributed)
+    - new netowrk deplyements can take a long time due to manual labor requried
+    - errors and failtures are more likely due to increased manual effort
+  - DNA Center-based network managemtn:
+    - devices are centreally managed and monitered form teh DNA Center GUI or other applicatoins using its REST API
+    - The administorator communicates thier intended netowrk behaviour to DNA cneter, which then changes conf basd on that on each device
+    - Confi and policy are centeraly mangeed
+    - software versions are also centreally managed
+    - new network deployemnt are much quicker.   
+  
+
+
+
+
+
+
