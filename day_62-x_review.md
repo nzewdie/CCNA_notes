@@ -72,6 +72,48 @@
     - new network deployemnt are much quicker.   
   
 
+# Day 63 Ansible, Pupper & Chef -  Part 1
+- Configuration Drift:
+  - Configuration drift is when individual changes made over time cause a device's configuration to deviate from the standard/correct configurations as defined by the company
+    - Althogh each device will have unique parts of its config(ip add, hostname ,etc), most of the device's config is usually defined in standard templetes designed by architrects/engin/
+    - As individual enginers make changes to devices( troubleshot, test config, etc) the config of a device can drift away from teh standard
+  - Even without automation tools, it si best to have standard configuration management practices
+
+- Configuratoin Provisioning
+  - Configuration provisioning refers to how configuration changes are applied to devices
+    - This includes configuring new devices, too
+  - Traditionally, configuration provisioning is done by connecting to devices one-by-one via SSH
+    - This is not practical in large networks
+  - Configuratoin management tools like Ansible, Puppet, Chef allow us to make changes to devices on a mass scale with a fractoin of the time/effort
+  - Two essential components: templates and variables
+    - Template: shared by all devices
+    - Variabels: specific to each devices
+ 
+
+- Configuratoin Management Tools:
+  - Configuratoin managemtn tools are network automation tools that facilitate the centralized control of large numbers of network devices
+  - Tools like Ansible, Puppet, and Chef, were origninally developed to enable server system admins to automate the process of creating, configuring, and removing VMs
+  - These tools can be used to perform taks such as:
+    - Generate config for new devices on a large scale
+    - Perform configuratoin changes on devices (all devices , or certain subset of devices0
+    - Check device config for compiance with defined standards
+    - Compare config between devices, and between diffrent versions of config on the same device
+ 
+- Ansible  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
