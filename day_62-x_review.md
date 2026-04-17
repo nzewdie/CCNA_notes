@@ -99,7 +99,43 @@
     - Check device config for compiance with defined standards
     - Compare config between devices, and between diffrent versions of config on the same device
  
-- Ansible  
+- Ansible :
+  - Ansible is a config managmetn tool owned by Red Hat
+  - Ansible itself is written in Python.
+  - Ansible is agentless
+    - It doesn't requrie any special software to run on the managed devices
+  - Ansible uses SSH to connect to devices, make config changes, extract info, etc.
+  - Ansible uses a push model. The ansible server (control node) uses SSH to connect to managed devices and push config changes to them.
+    - Puppet and Chef use pull model.
+  - After installing Ansible itself, you must create several text files:
+    - Playbooks: These are files that are  'blueprints of automatoin tasks'. They outline the logic and actions of the tasks that Ansible should do. Witten in YAML
+    - Inventory: These files list the devices that will be managed by Ansible, as well as characteristics of each device sush as thier device role (access switch, WAN router ...etc). Written in YAML, etc.
+    - Templates: These files represent a device's config file, but specific values for variables are not provided. witten in Jinja2 format
+    - Variables: These files list varibles and their values. These values are substituted into the templates to create complete config files. Written in YAML
+ 
+- Puppet :
+  - Puppet is a config managment tool written in Ruby
+  - Puppet is typically agent-based.
+    - Specific software must be installed on the manged devies.
+    - Not all Cisco devices support puppet agent
+  - it can run agentless, in which a proxy agent runs on an external host, and the proxy agent uses SSH to connect to the managed devices and communicate with them.
+  - The puppet server is called the 'puppet master'
+  - Puppet uses a pull model (clients 'pull config from the Puppet master).
+    - Clinets use TCP 8140 to communicate with the Puppet master
+  - Instead of YAML, it uses a proprietrary language for files.
+  - Text files required on the Puppet master include:
+    - Manifest: This fiel defines the desired config state of a network device
+    - Templates: Similar to Ansible templates. Used to generate Manifests
+ 
+- Chef :
+  - Che is a config managemtn tool written in Ruby
+  - Chef is agent-based
+    - not all cisco devices support chef agent
+  - Communicaotin protocl - HTTPS (Via REST API)
+  - Pull model
+    - Uses port 10002 TCP
+  - Key files:
+    - Recipe, Cookbook, Run-list, resources              
 
 
 
