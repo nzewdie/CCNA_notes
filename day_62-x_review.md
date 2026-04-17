@@ -137,8 +137,59 @@
   - Key files:
     - Recipe, Cookbook, Run-list, resources              
 
+## Terraform
+- Infrastucutre as Code (IaC)
+  - Is the practice of provisioning and managing infrastucre (Severs, networks, cloud resources) using machine-readable configuration files (code) instead of manual config (e.g., CLI/GUI)
+  - Ansible, Puppet, and Chef are examples of IaC config manametn toos.
+    - Ansible manages device config using several files
+  - Terraform is an IaC-based provisioning tools that automate the creation of infrastructre resources.
+  - IaC automates infrastructure deployment and management, ensuring consistency, scalablity, and repeatablity
 
+- Provisioning vs management:
+  - Configuratoin management(e.g., Ansible, puppet)
+    - manages existing infrastrucrure by installing software, configuring settings, and maintaining system state
+    - Ensures consistency by applying and enforcing configuratoins across mulitiple devices.
+  - Infrastructure provisioning( e.g., Terraform)
+    - Create, modifies, and delets infrastucture resources such as servers and network infrastcure
+    - Focuses on initial setup rather than ongoing config management
+  - Configuratoin managemtn tools work on already existing systems, whereas provisioning tools build infrastructure from scratch.
+  - Terrafrom (provisioning) and Ansible(config managment) can work together:
+    - Terraform providsons infrastruture (VMs, networks, storage, etc.), and Ansible provides ongoing config and management
 
+- Mutable vs immutable infrastructure:
+  - Configuratoin managment tools typically use a mutable infrasticure approach.
+    - Infrastrucrue can be modified after deployment
+    - Changes are mad in place, meanding existing resources are updated rather than replaced
+  - Provisoing tools emply an immutable infrastrucre approach.
+    - infrastrucre cannot be changed after deployment.
+      - 'changes' invovle replacing the prevous resource with a new version
+      - No config drift, since each deployment starts from a fresh, predefined state
+
+- Procedural vs declaritive
+  - Procedural approach(aka imperative)
+    - Follows explicit steps in a specific order to achieve the desired outcome
+    - The user must define each action to configure the infrastrucre
+    - Provides greater control compared to a declarative approach
+    - tools:
+      - Ansible, Chef 
+  - Declaritive approach
+    - Defines the desired end state
+    - The tool (e.g., Terraform) figures out the steps needed to achieve the goal
+    - Easier to maintain and ensures consistency accross deployemtns
+    - Terraform, Puppet 
+ 
+
+- Terraform
+  - Is an open-source IaC tool developed by HashiCorp
+    - it is primarlily a provisiong tool used for deploying infrastrcure on providers like AWS, Azure, GCP, Kubernetters, etc.
+      - It interacs with these providers via their APIs
+    - Like Ansible, it uses a push model and is agentless
+    - Main components: Terraform Core, Configuration files, state files, providers
+    - The basic Terraform workflow consists of three main steps:
+      - Write: Define the desired state of your infrastrucre resources in configuration files
+      - Plan: verify the changes that will be executed before applying them
+      - Apply: Execute the plan to provision and manage the infrastrcure resources
+    - Terraform core is writen in Go, and configuratoin fiels are written in Hashicorp Configuration Languge(HCL) a DSL    
 
 
 
