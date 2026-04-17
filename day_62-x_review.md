@@ -164,6 +164,7 @@
     - infrastrucre cannot be changed after deployment.
       - 'changes' invovle replacing the prevous resource with a new version
       - No config drift, since each deployment starts from a fresh, predefined state
+        - Terraform 
 
 - Procedural vs declaritive
   - Procedural approach(aka imperative)
@@ -189,7 +190,9 @@
       - Write: Define the desired state of your infrastrucre resources in configuration files
       - Plan: verify the changes that will be executed before applying them
       - Apply: Execute the plan to provision and manage the infrastrcure resources
-    - Terraform core is writen in Go, and configuratoin fiels are written in Hashicorp Configuration Languge(HCL) a DSL    
+    - Terraform core is writen in Go, and configuratoin fiels are written in Hashicorp Configuration Languge(HCL) a DSL
+    - Terraform is declaritve
+    - Terraform is immutable infrastrucure  
 
 
 
