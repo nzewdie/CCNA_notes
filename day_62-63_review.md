@@ -72,7 +72,7 @@
     - new network deployemnt are much quicker.   
   
 
-# Day 63 Ansible, Pupper & Chef -  Part 1
+# Day 63 Ansible, Puppet & Chef -  Part 1
 - Configuration Drift:
   - Configuration drift is when individual changes made over time cause a device's configuration to deviate from the standard/correct configurations as defined by the company
     - Althogh each device will have unique parts of its config(ip add, hostname ,etc), most of the device's config is usually defined in standard templetes designed by architrects/engin/
