@@ -27,3 +27,24 @@
 - Cisco IOS
 - Root Bridge
 - SSH Pasword 
+
+
+
+
+### During mega lab
+- for enable secret on a router ... type 5 hashing vs type 9
+- entering line console config
+- syncrons logging ??
+  - Google result : the logging synchronous command in Cisco IOS prevents unsolicited console messages (like interface status changes or debug output) from interrupting the command you are currently typing. It forces these messages to appear on a new line, allowing you to finish typing without having your command broken up
+- 
+
+
+
+
+
+
+
+
+
+
+
