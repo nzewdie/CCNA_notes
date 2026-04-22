@@ -38,7 +38,8 @@
   - Google result : the logging synchronous command in Cisco IOS prevents unsolicited console messages (like interface status changes or debug output) from interrupting the command you are currently typing. It forces these messages to appear on a new line, allowing you to finish typing without having your command broken up
 - 
 
-
+### Notes/hints/tips
+- "show cdp neighbors" to identify connected devices on specific interfaces.
 
 
 
