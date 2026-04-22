@@ -54,7 +54,7 @@
         - Large broadcast domains, Spanning tree will disable links, adding/deleting VLANs is very labor-intensive
       - Autonomous APs can be used in small network , but not viable in medium or large networks
            
-    - Lightweight APs
+    - Lightweight APs (LWAPs)
       - The functions of an AP can be split between the AP and a Wireless LAN Controller (WLC)
       - Lightweight APs handle 'real-time' operations like transmitting/receiving RF traffic, ecriptoin/decripoin of traffic, sending out becons/probes, etc
         - Other functions are carried out by a WLC, for example RF managemtn, security/QoS management, client authenticaion, client assosciation/roaming managemtn, etc.
