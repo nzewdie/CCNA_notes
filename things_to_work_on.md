@@ -41,7 +41,8 @@
 ### Notes/hints/tips
 - "show cdp neighbors" to identify connected devices on specific interfaces.
 - 'untagged vlan' = make it native vlan. {{ex untagged management(99) vlan = native vlan 99
--  
+-  google : The no switchport command is necessary for Layer 3 (L3) EtherChannel because it converts physical switch ports from Layer 2 (switching/VLANs) to Layer 3 (routing/IP) mode. By default, switch ports are Layer 2; this command allows the resulting Port-Channel interface to act as a single routed interface with an IP address.
+-  ***Dont forget to do the no SW command before applying ip add to a layer 3 switch port***
 
 
 
