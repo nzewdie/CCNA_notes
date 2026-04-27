@@ -36,13 +36,18 @@
 - entering line console config
 - syncrons logging ??
   - Google result : the logging synchronous command in Cisco IOS prevents unsolicited console messages (like interface status changes or debug output) from interrupting the command you are currently typing. It forces these messages to appear on a new line, allowing you to finish typing without having your command broken up
-- LWAP : Flexmode vs local mode. 
+- LWAP : Flexmode vs local mode.
+- SVI and Inter-VLAN routing
+- FHRP -> HSRP
+- Rapid stp vs stp
 
 ### Notes/hints/tips
 - "show cdp neighbors" to identify connected devices on specific interfaces.
 - 'untagged vlan' = make it native vlan. {{ex untagged management(99) vlan = native vlan 99
 -  google : The no switchport command is necessary for Layer 3 (L3) EtherChannel because it converts physical switch ports from Layer 2 (switching/VLANs) to Layer 3 (routing/IP) mode. By default, switch ports are Layer 2; this command allows the resulting Port-Channel interface to act as a single routed interface with an IP address.
 -  ***Dont forget to do the no SW command before applying ip add to a layer 3 switch port***
+-  On layer 3 switches, you can create a virtual interface for each VLAN, and assign an IP address to those interfaces.
+-  If using HSRP switches, if using OSPF, use the vlan int ip (not the shared VIP)
 
 
 
