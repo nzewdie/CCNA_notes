@@ -175,7 +175,7 @@
  
 ##### DHCP realy agent / client agent :
 - (config-if)#ip helper-address [ip_add_of_dhcp_server]:
-  - on the interface facing the client... This configures the router as a dhcp agent.
+  - on the interface facing the client... This configures the router as a dhcp relay agent.
 
 - (config-if)#ip address dhcp:
   - on the interface facing the dhcp server... This allows the router to act as a dhcp client.
