@@ -40,6 +40,7 @@
 - SVI and Inter-VLAN routing
 - FHRP -> HSRP
 - Rapid stp vs stp
+- floating static routes
 
 ### Notes/hints/tips
 - "show cdp neighbors" to identify connected devices on specific interfaces.
