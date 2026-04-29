@@ -33,6 +33,11 @@
 
 ### During mega lab
 - for enable secret on a router ... type 5 hashing vs type 9
+  - Algorithm: Type 5 uses salted MD5 (\(1,000\) iterations), while Type 9 uses scrypt. Type 9 is more secure
+  - Type 5 can be enabled on both routers and layer 3 switches
+    - cmd: enable secret [line] 
+  - Type 9 can only be used on layer 3 switches
+    - cmd: enable algorithm-type scrypt secret [line] 
 - entering line console config
 - syncrons logging ??
   - Google result : the logging synchronous command in Cisco IOS prevents unsolicited console messages (like interface status changes or debug output) from interrupting the command you are currently typing. It forces these messages to appear on a new line, allowing you to finish typing without having your command broken up
