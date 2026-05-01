@@ -34,9 +34,9 @@
 ### During mega lab
 - for enable secret on a router ... type 5 hashing vs type 9
   - Algorithm: Type 5 uses salted MD5 (\(1,000\) iterations), while Type 9 uses scrypt. Type 9 is more secure
-  - Type 5 can be enabled on both routers and layer 3 switches
+  - Type 5 can be enabled on both routers and any switches
     - cmd: enable secret [line] 
-  - Type 9 can only be used on layer 3 switches
+  - Type 9 can only be used on layer 3 switches (or modern devices)
     - cmd: enable algorithm-type scrypt secret [line] 
 - entering line console config
 - syncrons logging ??
@@ -54,6 +54,8 @@
 -  ***Dont forget to do the no SW command before applying ip add to a layer 3 switch port***
 -  On layer 3 switches, you can create a virtual interface for each VLAN, and assign an IP address to those interfaces.
 -  If using HSRP switches, if using OSPF, use the vlan int ip (not the shared VIP)
+-  "show int status" shows which ports are connected and using what swichport mode
+-  router interfaces are disabled by default, unlike switches 
 
 
 
