@@ -55,13 +55,8 @@
 -  On layer 3 switches, you can create a virtual interface for each VLAN, and assign an IP address to those interfaces.
 -  If using HSRP switches, if using OSPF, use the vlan int ip (not the shared VIP)
 -  "show int status" shows which ports are connected and using what swichport mode
--  router interfaces are disabled by default, unlike switches 
-
-
-
-
-
-
-
-
+-  router interfaces are disabled by default, unlike switches
+-  "do show ip int bri | exclude un" to filter only int that are up (not unassigned)
+-  when assigning a network in ospf make sure to use "0.0.0.0" as the wildcard mask
+-  next-hop address (also for a default route) must be the ip add of the device/interface on the "outside" device. if R1 is connected to the internet and is acting as an OSPF ASBR, the default route must be the ip add of the interface connected to r1 (not r1's interface IP)
 
