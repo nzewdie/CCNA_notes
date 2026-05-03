@@ -192,7 +192,8 @@
 - (config-if)#ipv6 address [ipv6_just_net_add] [prefix] eui-64:
   - to configure an interface using EUI-64
 - (config-it)#ipv6 address autoconfig :
-  - to use SLAAC to auto config ipv6 address on interface 
+  - to use SLAAC to auto config ipv6 address on interface
+  - ***known as configuring a modified EUI-64 IPv6 address.***
 
 - R1(config-if)#ipv6 enable:
   - to eneable ipv6 on an interface (and enable link-local address)
