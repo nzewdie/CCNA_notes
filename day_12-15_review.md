@@ -66,6 +66,14 @@
     - LAN 5(2) : work : lan 3 broad = 192.168.1.239/28 .. so 192.168.1.240/? ... 2^2 -2 = 4-2 = 2 host bits = 6 borrowed = /30
      - so for LAN 5 =  net add = 192.168.1.240/30, broad= 192.168.1.243/30, first use = 192.168.1.241/30, last use 192.168.1.242/30, total uaable host = 2  
 
+## Update Explination
+- 2^n(n=number of borrwed bits) = number of subnets
+  - EX. /27 :: /27 = 3 borrwed bits( 0 0 0 | 0 0 0 0 0) ..so 2 ^ 3 = 8 ... 8 subnets
+- (2^n)-2 (n= number of host bits) = number of hosts in a subnet
+  - EX. /27 :: /27 = 3 borrwed bits == 5 host bits... so (2^5) - 2 = 32 - 2 = 30... 30 hosts but 32 addresses.
+ 
+
+
 
 ## subnetting quizes
 - ***Quiz Question***
