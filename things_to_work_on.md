@@ -1,4 +1,4 @@
-# topics missed 4/17
+# topics missed + need review
 - OSI model
 - DAI (dynamic arp inspection)
 - IPv6 mulitcast, global cast
@@ -27,11 +27,14 @@
 - Cisco IOS
 - Root Bridge
 - SSH Pasword 
+- How to enable ssh server on a switch/router? genrate rsa keys ? using domain name ?
+- DMZ
+- PAT vs NAT
 
 
 
+### During mega lab or Test
 
-### During mega lab
 - for enable secret on a router ... type 5 hashing vs type 9
   - Algorithm: Type 5 uses salted MD5 (\(1,000\) iterations), while Type 9 uses scrypt. Type 9 is more secure
   - Type 5 can be enabled on both routers and any switches
@@ -46,6 +49,13 @@
 - FHRP -> HSRP
 - Rapid stp vs stp
 - floating static routes
+- CAM table
+- IP ARP inspections
+- OSPF unequal(or equal) cost load balancing
+- CIDR ?
+- MIB?
+- LLDP
+
 
 ### Notes/hints/tips
 - "show cdp neighbors" to identify connected devices on specific interfaces.
@@ -59,4 +69,12 @@
 -  "do show ip int bri | exclude un" to filter only int that are up (not unassigned)
 -  when assigning a network in ospf make sure to use "0.0.0.0" as the wildcard mask
 -  next-hop address (also for a default route) must be the ip add of the device/interface on the "outside" device. if R1 is connected to the internet and is acting as an OSPF ASBR, the default route must be the ip add of the interface connected to r1 (not r1's interface IP)
+-  for OSPF instead of doing 192.168.2.4 0.0.0.0 (for a 192.168.2.4 /30) , you can do 192.168.2.0(net add) 0.0.0.3 (true wildcard)
+-  try "show run | section line " cmd
+
+
+
+
+
+
 
