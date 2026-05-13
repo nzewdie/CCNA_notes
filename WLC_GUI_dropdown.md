@@ -6,18 +6,17 @@
 - WLC's GUI AUTH key mangement drop down :
   - The Core Infrastructure Standards (Most Common)
     1. 802.1X
-      - Relies on an enterprise authentication server:
-        - Example: Cisco ISE RADIUS server
-      - Uses:
-        - EAP (Extensible Authentication Protocol)
-      - Purpose:
-        - Dynamically generates individual encryption keys per user session
+        - Relies on an enterprise authentication server:
+          - Example: Cisco ISE RADIUS server
+        - Uses:
+          - EAP (Extensible Authentication Protocol)
+        - Purpose:
+          - Dynamically generates individual encryption keys per user session
     
     2. PSK (Pre-Shared Key)
-      - Uses a static, shared password configured directly on the controller
-      
-      - When selected, it allows:
-        - An ASCII passphrase
-          - 8 to 63 characters
-        - A hexadecimal string
-          - Exactly 64 characters
+        - Uses a static, shared password configured directly on the controller
+        - When selected, it allows:
+          - An ASCII passphrase
+            - 8 to 63 characters
+          - A hexadecimal string
+            - Exactly 64 characters
