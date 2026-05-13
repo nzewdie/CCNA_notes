@@ -76,3 +76,59 @@ Answers/FYI's:
 
 - Conection bandwidth ranking:
   - 1)t3 (us/jap) 45mbps , 2)e3 (europe + rest) 34mbps, 3)e1 (euro/rest) 2mbps, 4)t1(us/jap) 1.5mbps  
+
+
+- 802.11 (Wireless LAN) Frame Format:
+  - Frame control(2 bytes): provides information such as the message type and subtype
+  - Duration/ID(2 bytes): Depending on the message type, this field can indicate:
+    - the time (in microseconds) the channel will be dedicated for transmissoin of the frame.
+    - and identifier for the associaion (connection)
+  - Addresses(6 bytes each): Up to four address can be present in an 802.11 frame.
+     - Destination Address (DA): Final recipient of the frame
+     - Source Address (SA): Original sender of the frame
+     - Receiver Address (RA): Immediate recipient of the frame
+     - Transmitter Address (TA): immediate sender of the frame
+   - Sequence Control(2 Bytes): Used to reassemble fragments and eliminate duplicate frames
+   - QoS Control(2 bytes): Used in QoS to prioritize certain traffic
+   - HT (High Throughput)(4 bytes) Conrol: Added in 802.11n to enable High Throughput operations
+   - FCS(Frame check sequecne)(4bytes) same as ethernet frame, used to check for errors.
+
+ - SNMP actions
+   - SNMPv1 actions 
+     - initiated by manager:
+       - Get
+       - GetNext
+       - Set
+     - Initeated by agent(device being managed):
+       - Response
+       - Trap ( basicly an alert of an event) ie. interface went down
+   - SNMPv2c actions are same os v1 but added:
+     -  GetBulk : recive large data all at once and not one line at a time
+     -  INform: simer to set, but this requires manger to send an acknolegment 
+      
+
+- How Data Flows (The CAPWAP Connection)
+  1. A wireless client sends data into the airwaves.
+  
+  2. The Access Point (AP) encapsulates this wireless data inside a:
+     - **CAPWAP** (Control and Provisioning of Wireless Access Points) tunnel
+  
+  3. The AP routes the CAPWAP packet across the wired network directly to:
+     - The WLC's Management IP address
+  
+  4. The Wireless LAN Controller (WLC):
+     - Terminates the CAPWAP tunnel
+     - Strips the encapsulation
+     - Drops the raw data payload directly into the designated Dynamic Interface
+  
+  5. The data exits the WLC's physical port into the network switch:
+     - Tagged with the correct wired VLAN ID
+
+
+
+
+
+
+
+
+
