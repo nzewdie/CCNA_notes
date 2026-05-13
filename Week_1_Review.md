@@ -1,6 +1,6 @@
 Day 1: 
 Exam errors/unconfident answers:
-- txLoad vs rxLoad
+- txLoad vs rxLoad vs reliablity 
 - 192.168.0.0/16 and 172.16.0.0/12 for RFC 1918 reserved private addresses
 - ACL config
 - Syslog Sequirty levels
@@ -39,4 +39,40 @@ Answers/FYI's:
  
 - An ipv6 address has only 8 hextets (could be less if there is a " :: " )
 
-- 
+- Switchport trunk enacapsulation... isl = cisco devices , dot1q = ieee standard ( all devices)
+
+- FHRP :
+  - HSRP : Cisco proprietary + elects 1 active and 1 standby router
+  - VRRP : Industry standard + elects 1 master and 1 backup router
+  - GLBP : Cisco propriertary + Multiple routers in same subnet, 1 active virtual gateway(AVG) and up to 4 active virtual forwarders (AVF)
+
+- To enable SSH on VTY (virtual terminal lines) :
+  - config hostname
+  - config domain-name
+  - crypto key generate rsa
+  - transport input ssh
+
+- in the "#show interface" output the following show:
+  - reliablity: how helthy is the link, measueres error-free packets vs total frame. Good output = 255/255
+  - txload(transmit load): how much of avalible bandwidth is being used for outgoing traffic . Good output= low ( around 1/255)
+  - rxload(recive load): how much of avalible bandwidth is being used for incoming traffic . Good output= low ( around 1/255)
+
+- (config)#cdp run = enable cdp gloably /// (config)#no cdp run = disable cdp globaly
+
+- RFC 1918 Gloaball unique range :
+  - 10.0.0.0 /8
+  - 172.16.0.0 /12
+  - 192.168.0.0 /16
+
+- Cisco severity levels:
+  - 0 : emergency
+  - 1 : alert
+  - 2 : critical
+  - 3 : error
+  - 4 : warning
+  - 5 : notification
+  - 6 : information
+  - 7 : debugging
+
+- Conection bandwidth ranking:
+  - 1)t3 (us/jap) 45mbps , 2)e3 (europe + rest) 34mbps, 3)e1 (euro/rest) 2mbps, 4)t1(us/jap) 1.5mbps  
