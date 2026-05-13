@@ -127,6 +127,22 @@ Answers/FYI's:
      - Tagged with the correct wired VLAN ID
 
 
+- Password encryption ( type 0,5,7,9): [0 = least secure, 7 ,5,9 = most secure and will overide/perfer over all others]
+  - Type 0 : plain text :: username admin password cisco123
+  - Type 7 : global type 0 encryption :: service password-encryption /// username admin passowrd 7 cisco123
+  - Type 5 : MD5 hashing :: username admin secret cisco123
+  - Type 9 : scrypt hashing algorithm :: enable algorithm-type scrypt secret cisco123
+ 
+- To connect to WLC remotely over the internet.
+  - HTTPS: yo must config the following : config network secureweb enable/disable ( usally enabled by default)
+  - HTTP : config network webmode enable/disable  ( usually disabled by default) 
+  -
+  - Switchport port-security violation [protect/restrit/shutdown] : to config the consiequnce of too many address learned on a switchport
+    - <img width="535" height="159" alt="Screenshot 2026-05-13 at 6 09 43 PM" src="https://github.com/user-attachments/assets/36d61fa7-9cd1-4682-81f9-bfa6851cbcda" />
+
+
+    yguhuii
+
 
 
 
