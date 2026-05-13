@@ -120,6 +120,8 @@ Answers/FYI's:
      - Terminates the CAPWAP tunnel
      - Strips the encapsulation
      - Drops the raw data payload directly into the designated Dynamic Interface
+    
+       - Dynamic Interfaces are used for client data  + are user-defined/made
   
   5. The data exits the WLC's physical port into the network switch:
      - Tagged with the correct wired VLAN ID
