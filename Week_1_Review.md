@@ -141,7 +141,10 @@ Answers/FYI's:
     - <img width="535" height="159" alt="Screenshot 2026-05-13 at 6 09 43 PM" src="https://github.com/user-attachments/assets/36d61fa7-9cd1-4682-81f9-bfa6851cbcda" />
 
 
-    yguhuii
+- LACP vs PAGP:
+  - LACP = Active and Passive
+  - PAGP = Desireable and auto
+  - ON = On and the other ports must be on aswell not desirable or active 
 
 
 
