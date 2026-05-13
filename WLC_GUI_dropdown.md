@@ -3,7 +3,7 @@
 
 
 
-- WLC's GUI AUTH key mangement drop down :
+- WLC's GUI AUTH key management drop-down:
   - The Core Infrastructure Standards (Most Common)
     1. 802.1X
         - Relies on an enterprise authentication server:
@@ -20,3 +20,7 @@
             - 8 to 63 characters
           - A hexadecimal string
             - Exactly 64 characters
+    3. CCKM (Cisco Centralized Key Management):
+      - A Cisco-proprietary rapid-roaming protocol where the WLC acts as a central key repository, avoiding full RADIUS re-authentications during a roam.
+   
+  
