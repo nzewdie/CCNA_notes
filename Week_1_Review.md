@@ -1,4 +1,4 @@
-Day 1: 
+Exam A: 
 Exam errors/unconfident answers:
 - txLoad vs rxLoad vs reliablity 
 - 192.168.0.0/16 and 172.16.0.0/12 for RFC 1918 reserved private addresses
@@ -146,9 +146,10 @@ Answers/FYI's:
   - PAGP = Desireable and auto
   - ON = On and the other ports must be on aswell not desirable or active 
 
-
-
-
+- OSPF :
+  - To set OSPF priorty 255, it must be placed on the interface facing the other routerers in the ospf proceses (away for the end devices)
+  - to set network address for OSPF use network id ( not ip add) and the exact wildcard mask
+    - ex. 192.168.1.1 255.255.255.248 ->  192.168.1.0 0.0.0.7 area 0  
 
 
 
