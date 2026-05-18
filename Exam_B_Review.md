@@ -22,7 +22,7 @@
   - point-to-multipoint nonbroadcast: 30 sec hello, 120 sec dead 
 
 - Network automation management tools:
-  - Ansible
+  - Ansible : always supported by cisco
     - Agentless - Uses the push method
     - Ansible uses ssh to connect to devices
     - Text files required:
@@ -30,3 +30,17 @@
       - Inventory: this lists the devices managed by Ansible. clinet devices host names and other info
       - Templates: these files represnt the devices config files, with specifc values represented as variables
       - Variable: these files list the variables and their values.
+
+  - Puppet and Chef are the other 2 managemtn tools. Not allways supported by cisco
+    - Need an agent and use the pull method.
+ 
+  - the "NTP server [ip_add_of_ntp_server]" command make this device (device where the command is run) a static client (in static client mode)
+ 
+  - Wireless integrity and security methods:
+    - WEP : TKIP
+    - WPA : TKIP
+    - WPA2: CCMP with AES[encryption] and CBC-MAC [mic]
+    - WPA3: GCMP with AES[encryptoin] and  GMAC [mic]
+- embedded ap deployment typically connects an AP's to the Cisco WLC's that is housed within a switch stack.
+
+<img width="624" height="423" alt="Screenshot 2026-05-18 at 7 16 39 PM" src="https://github.com/user-attachments/assets/53fac4ab-5e34-479f-91c5-c2fe570dea85" />
