@@ -1,1 +1,32 @@
+# Exam B
+- DMZ :Demilitirized zones (outside = not protected by firewall[atleast not allways], inside = protected by firewalls)
+  - Usually you would like to put the devices that recuire frequent use of the internet ( web servers..)on the outside. Then place the main configuring personal devices on the inside (behind the firewall)
+ 
+## Missed questions/topics not perfected 
+- " ip default-gateway ... " to set default gateway.
 
+- How ospf router id's are determined:
+  - First, if Manulay configured
+  - second, the highest active loopback address
+  - third, the highest active physical ip address on interface
+
+- "ip helper-address [dhcp_server_ip_add]" is used to allow router in diffrent subnet to be able to forward dhcp request messages.
+
+- Cisco devices do not offically support the use of third-party devices.
+
+- The 5 OSPF network types and their timers:
+  - Broadcast : 10 sec hello, 40 sec dead *
+  - nonbroadcast: 30 sec hello, 120 sec dead
+  - point-to-point: 10 sec hello, 40 sec dead *
+  - point-to-multipoint broadcast: 30 sec hello, 120 sec dead
+  - point-to-multipoint nonbroadcast: 30 sec hello, 120 sec dead 
+
+- Network automation management tools:
+  - Ansible
+    - Agentless - Uses the push method
+    - Ansible uses ssh to connect to devices
+    - Text files required:
+      - Playbook: Blueprint of automation tasks.outlines logic and tasks that ansible should do
+      - Inventory: this lists the devices managed by Ansible. clinet devices host names and other info
+      - Templates: these files represnt the devices config files, with specifc values represented as variables
+      - Variable: these files list the variables and their values.
