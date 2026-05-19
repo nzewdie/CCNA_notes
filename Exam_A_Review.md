@@ -65,6 +65,7 @@ Answers/FYI's:
   - 192.168.0.0 /16
 
 - Cisco severity levels:
+- "Every  Alley  Cat  Eats When  Nobody's inside Dunkin"
   - 0 : emergency
   - 1 : alert
   - 2 : critical
