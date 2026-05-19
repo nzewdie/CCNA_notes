@@ -43,7 +43,7 @@ Answers/FYI's:
 
 - FHRP :
   - HSRP : Cisco proprietary + elects 1 active and 1 standby router
-  - VRRP : Industry standard + elects 1 master and 1 backup router
+  - VRRP : Industry standard + elects 1 master and 1 backup router /// Preeemptive enabled by default
   - GLBP : Cisco propriertary + Multiple routers in same subnet, 1 active virtual gateway(AVG) and up to 4 active virtual forwarders (AVF)
 
 - To enable SSH on VTY (virtual terminal lines) :
