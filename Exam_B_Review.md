@@ -44,3 +44,25 @@
 - embedded ap deployment typically connects an AP's to the Cisco WLC's that is housed within a switch stack.
 
 <img width="624" height="423" alt="Screenshot 2026-05-18 at 7 16 39 PM" src="https://github.com/user-attachments/assets/53fac4ab-5e34-479f-91c5-c2fe570dea85" />
+
+
+
+- only access ports are displayed under the "show vlan" cmd
+
+- Unlike IPv4, IPv6 does not reserve the last address in a subnet for broadcast. So technically an address that ends in :FFFF is a valid host address.
+
+- Access lists:
+  - Standard 1-99: can not specify port number
+  - extended 101-199: can specify port number and destination address
+
+- AAA Authentication config:
+  - "aaa authentication login [disable/default] [method: // none, local,enable,line]"
+ 
+- Voice data is more sensitive than video data
+
+- The 3 SDN Architecture Planes:
+  - Application Plane
+    - Northbound API 
+  - Controller Plane
+    - Southbound API 
+  - Data Plane   
