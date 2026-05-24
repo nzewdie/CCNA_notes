@@ -16,4 +16,14 @@
 
 - CRUD & HTTP methods:
   - <img width="295" height="156" alt="Screenshot 2026-05-24 at 8 31 27 AM" src="https://github.com/user-attachments/assets/a95033a5-f741-46d8-a994-e93e30dd9ea1" />
+
+- FTP uses TCP ports 20 and 21
+  - TFTP uses UDP port 69
+
+- FE80::/10 is not routable because it is a link-local unicast address.
+
+- FHRP Mac Addresses:
+  - <img width="661" height="237" alt="Screenshot 2026-05-24 at 8 47 27 AM" src="https://github.com/user-attachments/assets/f626996c-98a0-458b-91d0-e5ea10d404c8" />
+  
+ 
  
