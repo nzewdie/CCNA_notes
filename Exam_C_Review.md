@@ -34,7 +34,67 @@
   - NGFW (Next Generation Firewall) inspects not only layer 3 and 4, but also layer 7 ( the application layer).
   - NGIPS (Next Generation Intrusion Prevention System) inspects the internal network. It blocks traffic based on applications and user behavior.
 
-- 
+- Malware(malicious software) and cyberattacks:
+  - Rootkit: malware that can modify the kernel of an OS and can be used by an attacker to access the computer in the future.
+  - Worm: is a hidden software that can replicate itself over a network.
+  - Spyware: is malware that collects data and reports back to a third-party without the owner's knowledge or permission.
+  - backdoor: an unauthorized user can gain access to a network without being noticed. This is diffrent than rootkit because it doesn't modify the kernel of an OS.
+
+- HTTP Status code:
+    - 1xx informational: the request was received, continuing process
+    - 2xx successful: the request was sucessfully received, understood, and accepted
+      - 200 ok : indicates the request succeded ( can be done in response to a GET message)
+      - 201 created: indicates a new resource was created ( can be in response to POST messege) 
+    - 3xx redirectoin: further action needs to be taken in order to complete the request (ex. URI was moved somewhere else)
+      - 301 moved permanently 
+    - 4xx client error: the request contains bad syntax of cannot be fulfilled
+      - 403 unauthorized : means the client must authenticate to get a response
+      - 404 not found : means the requested resouce was not found 
+    - 5xx server error: the server failed to fulfill an apparently valid request
+      - 500 internal server error: means the server encountered something unexpected that it doesn't know how to handle
+ 
+- <img width="736" height="387" alt="Screenshot 2026-05-25 at 5 59 21 PM" src="https://github.com/user-attachments/assets/a9dd323e-d4b8-4070-8911-9306c2ab02a2" />
+
+- IPv4/IPv6 ACL config:
+  - IPv4 :
+    - Appliy acl to console = "access-class"
+    - Apply ACL to interface = "ip access-group"
+  - IPv6 :
+    - Apply acl to conosle = "IPv6 access-class"
+    - Apply ACL to interface = "Ipv6 traffic-filter"
+ 
+#### WLC Interfaces (Condensed Notes)
+  Management Interface
+  - CAPWAP termination
+  - WLC-to-AP communication
+  - Administrative access (GUI/CLI)
+  - Central control plane
+  
+  Virtual Interface
+  - Mobility management
+  - Web authentication
+  - Captive portals
+  - Guest login redirection
+  - Dummy IP address:
+    - `1.1.1.1`
+  Dynamic Interface
+  - WLAN-to-VLAN mapping
+  - User data traffic forwarding
+  - Client DHCP relay agent
+  - 802.1Q tagged traffic
+  
+  Service Port Interface
+  - Out-of-band management
+  - System recovery
+  - Boot configuration
+  - Isolated physical port
+  
+  AP-Manager Interface
+  - Legacy Layer 3 CAPWAP discovery
+  - Standalone AP endpoint
+  - Now integrated into the Management Interface
+
+
 
 
   
