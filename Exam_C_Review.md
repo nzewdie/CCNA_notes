@@ -63,7 +63,7 @@
     - Apply acl to conosle = "IPv6 access-class"
     - Apply ACL to interface = "Ipv6 traffic-filter"
  
-#### WLC Interfaces (Condensed Notes)
+### WLC Interfaces (Condensed Notes)
   Management Interface
   - CAPWAP termination
   - WLC-to-AP communication
