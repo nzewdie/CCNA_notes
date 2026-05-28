@@ -94,7 +94,18 @@
   - Standalone AP endpoint
   - Now integrated into the Management Interface
 
+- In a show ip route cmd: The '[xxx/yy]' is
+  - xxx = AD ex. [110/66] = AD of 110 = OSPF
+  - yy = Metric(cost) ex [110/66] = Metric of 66
 
+- Any host configured with a native vlan can communicate with another host in a native vlan, even if the native vlans are completly different.
+  - HostA[vlan11] [native vlan 11], HostB[vlan12] [native vlan 12] can ping each other.
+
+- CDP Config:
+  - CDP can be disabled globally and at the interface level.It can be enabled along with LLDP
+  - CDP can not be config to recive and not send, or vise-versa.
+
+- 
 
 
   
