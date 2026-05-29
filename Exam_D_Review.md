@@ -8,3 +8,61 @@
   - Root Guard:
     - Root Guard is applied within the network backbone (directed downstream away from the core devices towards the distribution). This feature goes into err-disbaled mode
       if the interface receives suprior bpdu's.
+- AAA Authentication config:
+  - aaa new-model = needed
+  - You must contrast RADIUS vs. TACACS+
+    - (RADIUS encrypts only the password and uses UDP; TACACS+ encrypts the entire packet and uses TCP).
+- TCP & UDP Ports:
+  - TCP:
+    - FTP data = 20
+    - FTP control = 21
+    - SSH = 22
+    - TELENET = 23
+    - SMTP = 25
+    - HTTP = 80
+    - POP3 = 110
+    - HTTPS = 443
+  - UDP:
+    - DHCP server = 67
+    - DHCP client = 68
+    - TFTP = 69
+    - SNMP agent = 161
+    - SNMP manager = 162
+    - Syslog = 514
+  - TCP & UDP:
+    - DNS (53)
+   
+ - IP access-group vs access-class
+  - access-group is used for intefaces config // (config-if)#ip access-group xx in
+  - access-class is used for vty or conosle config // (config-line)#access-class xx in
+    -  IPv4/IPv6 ACL config:
+      - IPv4 :
+        - Appliy acl to console = "access-class"
+        - Apply ACL to interface = "ip access-group"
+      - IPv6 :
+        - Apply acl to conosle = "IPv6 access-class"
+        - Apply ACL to interface = "Ipv6 traffic-filter"
+       
+- Persona vs Enterprise in WPA/2/3:
+  - Personal always means a shared credential (PSK(WPA2) or SAE(WPA3)
+  - Enterprise always means 802.1X/RADIUS. You must also know the core encryption protocol(TKIP for WPA, AES/CCMP for WPA2, GCMP for WPA3).
+
+- DNS: UDP vs TCP Port 23
+  - DNS will usually default to use UDP seeing as most DNS requests are less than 512 bytes.
+  - DNS will use TCP if the request/response is more that 512 bytes or zone transfer( when secondary dns server copies the master database)
+ 
+- 3 core languages:
+  - JSON : Object based// uses {} [] : /// data stored in key : Vlaue pairs // used for northbound interfaces
+  - YAML : uses  indentations(empty space) and dashes (-)/// used mailty by ansible playbok
+  - XML : Uses HTML-like tags <>/// used mainly on southbound interfaces.
+
+- Northbound vs Southbound interfaces on Controler (Cisoc DNA Controller)
+  - Northbound (REST/JSON): Speaks "Software" to software programs. It values universal web compatibility, simplicity, and ease of programming.
+  - Southbound (NETCONF/XML, etc.): Speaks "Hardware" to network devices. It values strict network transactions, raw speed, device configurations, and backward compatibility with older gear.
+
+- OSPF ASBR (Autonomous System Boundary Router) Connects the OSPF Network to the outside network
+- OSPF ABR (Area Border Router) Is just a router in the network.
+
+- Single Mode vs Multimode Fiber:
+  - Single Mode : Uses a 9 micron core :: Can use wavelength of 1550 nm ::: Typicaly used for 80km
+  - Multimode : Uses a 62.25 micron core :: Can use wavelength of 850 nm ::: Typicaly used for 2km
