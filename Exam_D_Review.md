@@ -66,3 +66,6 @@
 - Single Mode vs Multimode Fiber:
   - Single Mode : Uses a 9 micron core :: Can use wavelength of 1550 nm ::: Typicaly used for 80km
   - Multimode : Uses a 62.25 micron core :: Can use wavelength of 850 nm ::: Typicaly used for 2km
+- EIGRP is represented with "D" in show ip route output/// O = OSPF
+
+- ip nat inside source list [acl] interface [interface] overload
