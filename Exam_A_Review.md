@@ -153,5 +153,29 @@ Answers/FYI's:
     - ex. 192.168.1.1 255.255.255.248 ->  192.168.1.0 0.0.0.7 area 0  
 
 
+--------------------
 
+# Exam A pt2.
+- LLDP interface can be configured to transmit and/or recive LLDP messages
 
+- Switchport Voice Vlan Modes:
+  - sw voice vlan [vlan_id]: voice traffic will go go thorugh the vlan_id
+  - sw voice vlan dot1p : Used if you want your voice traffic to use a specific Layer 2 priority speed boost (Class of Service), but you want it to remain on the standard Data VLAN (VLAN 0 mapping).
+  - sw voice vlan untagged: Forces both voice and data traffic to flow withouth tagging. no recommended due to lack of sequrity 
+
+- Best practice when expanding an existing 802.11 wireless network:
+  - Use the same SSID for the APs, but use unique non overlapping channels
+    - to avoid collisions  
+### Repeated:
+- How ospf router id's are determined:
+  - First, if Manulay configured
+  - second, the highest active loopback address
+  - third, the highest active physical ip address on interface
+
+- IPv4/IPv6 ACL config:
+  - IPv4 :
+    - Appliy acl to console = "access-class"
+    - Apply ACL to interface = "ip access-group"
+  - IPv6 :
+    - Apply acl to conosle = "IPv6 access-class"
+    - Apply ACL to interface = "Ipv6 traffic-filter"
