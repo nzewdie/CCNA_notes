@@ -165,7 +165,37 @@ Answers/FYI's:
 
 - Best practice when expanding an existing 802.11 wireless network:
   - Use the same SSID for the APs, but use unique non overlapping channels
-    - to avoid collisions  
+    - to avoid collisions
+---
+- Wireless AP Architectures
+  - Autonomous
+    - Decentralized architecture
+    - Independent "Fat" APs
+    - Manual per-device configuration
+    - Poor scalability
+  - Lightweight
+    - Centralized physical WLC
+    - Split-MAC architecture
+    - Uses CAPWAP tunnels
+    - Highly scalable
+  - Cloud-Based
+    - Distributed APs managed by a cloud server
+    - Control plane hosted in the cloud
+    - Data traffic stays local
+    Example
+    - Cisco Meraki
+  - Embedded
+    - Software controller running inside:
+      - An access switch **or**
+      - A master AP
+    - No separate WLC hardware required
+    Example
+    - Cisco EWC (Embedded Wireless Controller)
+  ---
+
+- EIGRP is the only routing protocol that allows for unequal-cost load balancing
+  - OSPF and RIP only support equal-cost load balancing. 
+
 ### Repeated:
 - How ospf router id's are determined:
   - First, if Manulay configured
@@ -179,3 +209,9 @@ Answers/FYI's:
   - IPv6 :
     - Apply acl to conosle = "IPv6 access-class"
     - Apply ACL to interface = "Ipv6 traffic-filter"
+
+- 802.11 (Wireless LAN) Frame Format:
+  - ***Frame control(2 bytes): provides information such as the message type and subtype***
+  - Duration/ID(2 bytes): Depending on the message type, this field can indicate:
+    - the time (in microseconds) the channel will be dedicated for transmissoin of the frame.
+    - and identifier for the associaion (connection)
