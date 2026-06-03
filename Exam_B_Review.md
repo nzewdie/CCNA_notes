@@ -66,3 +66,32 @@
   - Controller Plane
     - Southbound API 
   - Data Plane   
+
+
+# Exam B pt2.
+- when you can use " - " insetead of "," use it.///ex. 3-6,67    >  3,4,5,6,67
+
+- REST APi's are encoded in either XML and JSON format
+
+- Wireless client connectivity troublshoot:
+  - Wireless clients would lose connectivty if :
+    - AP's SSID was changed
+    - AP's Encryption key was changed
+
+- CMD: " AAA authenticatoin login disable none" will disable athentication for vty, console, or aux.  
+
+## Repeated : 
+- Cisco lightweight ap modes that allow client connectivity
+    - Local
+    - FlexConnect
+    - ***Bridge***
+  - Ciso LWAP that dont allow clinet connect
+    - Sniffer
+    - Moniter
+    - Rogue detector
+
+- Ansible Text files required:
+  - Playbook: Blueprint of automation tasks.outlines logic and tasks that ansible should do
+  - Inventory: this lists the devices managed by Ansible. clinet devices host names and other info
+  - Templates: these files represnt the devices config files, with specifc values represented as variables
+  - Variable: these files list the variables and their values.
