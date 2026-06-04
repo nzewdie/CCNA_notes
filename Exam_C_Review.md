@@ -106,8 +106,39 @@
   - CDP can not be config to recive and not send, or vise-versa.
 
 - 
+# Exam C Pt2. 
+- Things that might effect OSPF neighbor adjacentsys
+  - Forgettable:
+    - Mismatch MTU values
+    - A passive interface configuration
+    - Mismatch hello and dead timer
+    - authentication password
+  - Easy:
+    - Same router id
+    - Diffrent OSPF area
+
+- SMTP uses ***TCP*** port 25   
+
+- Data plane vs control plane:
+  - ***Control plane handles routing but does not handle accutal traffic. Controler Plane is ofton centrilized in a centrilized controler***
+  - Data plane handles acctual traffic and sends the packet based on the control planes instructions. 
+## Repeated Errors
+***IPV6 SUBNETTING****
+- Each Hexidecimal can be replrested by 4 bits. USE THE BITS RATHER THAN THE HEXIDECIMALS... 0000  VS 0-F
+
+- IP helper address:
+  - When configuring helper-address make sure to use interface ip of the other device, not the interface of this device 
+
+- IPv4 conosle ACL configuration:
+  - "access class" not "ipv4 access class" 
+
+- NGFW & NGIPS ( Firewalls and network security)
+  - NGFW (Next Generation Firewall) inspects not only layer 3 and 4, but also layer 7 ( the application layer).
+  - NGIPS (Next Generation Intrusion Prevention System) inspects the internal network. It blocks traffic based on applications and user behavior.
+
+- Agent: A software process that runs on a managed device
+- Probe: Standalone Device
 
 
-  
- 
- 
+- CRUD & HTTP methods:
+  - <img width="295" height="156" alt="Screenshot 2026-05-24 at 8 31 27 AM" src="https://github.com/user-attachments/assets/a95033a5-f741-46d8-a994-e93e30dd9ea1" />
