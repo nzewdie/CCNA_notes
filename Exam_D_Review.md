@@ -69,3 +69,122 @@
 - EIGRP is represented with "D" in show ip route output/// O = OSPF
 
 - ip nat inside source list [acl] interface [interface] overload
+
+
+# Pt.2
+- IPv6 Link-Local Unicast address always
+  - start with FE (11111110)
+  - Are only unique within an organization
+ 
+- Every non-root switch has one root port
+
+- - WLC Physical Ports
+  - Service Port
+    - Out-of-band management port
+    - Cannot be assigned a default gateway
+    - Used for:
+      - Initial setup
+      - Disaster recovery
+  - Distribution System Ports
+    - Physical data ports
+    - Trunk links into switches
+    - Carry:
+      - CAPWAP traffic
+      - User data traffic
+  - LAG (Link Aggregation Group)
+    - Bundles multiple physical distribution ports into one logical link
+- WLC Logical Interfaces
+  - Management Interface
+    - Static IP address
+    - Used to access:
+      - WLC GUI
+      - WLC CLI
+    - Target IP for APs building CAPWAP tunnels
+  - AP-Manager Interface
+    - Terminates Layer 3 CAPWAP tunnels
+    - Often combined with the Management Interface
+  - Virtual Interface
+    - Dummy IP address
+      - Example: `1.1.1.1`
+    - Supports:
+      - Guest portals
+      - Layer 3 mobility
+      - DHCP relay
+  - Dynamic Interfaces
+    - User-created interfaces
+    - Maps:
+      - Wireless SSID
+      - To a specific wired VLAN ID
+
+- WLC GUI Tabs
+  - MONITOR
+    - Landing dashboard
+    - Displays:
+      - AP inventory
+      - Client counts
+      - System alerts
+
+  - WLANs
+    - Creates wireless networks (SSIDs)
+    - Edits wireless networks
+    - Deletes wireless networks
+    - Configures security settings
+
+  - CONTROLLER
+    - Configures:
+      - Management IPs
+      - Logical interfaces
+      - Internal DHCP settings
+
+  - WIRELESS
+    - Manages:
+      - Physical APs
+      - 2.4 GHz radio settings
+      - 5 GHz radio settings
+      - Global RF settings
+
+- WPA2-PSK GUI Deployment Steps
+  1. Go to:
+     - WLANs
+     - Create New
+     - Go
+
+  2. Enter:
+     - Profile Name
+     - SSID (Wi-Fi broadcast name)
+
+  3. Under General:
+     - Check Enabled
+     - Map to a Dynamic Interface (VLAN)
+
+  4. Under Security > Layer 2:
+     - Select WPA + WPA2
+
+  5. Under WPA + WPA2 Parameters:
+     - Check:
+       - WPA2 Policy
+       - AES
+
+  6. Under Auth Key Management:
+     - Check PSK
+     - Enter the Wi-Fi password
+    
+  
+## Repeat Mistakes/Erros
+- Dont forget to do the "no Shut" CMD on routers which you are configuring.
+
+- Common Network Protocols and Ports
+  - FTP (File Transfer Protocol): TCP 20 (Data), TCP 21 (Control)
+  - SSH (Secure Shell): TCP 22
+  - Telnet: TCP 23
+  - DNS (Domain Name System): UDP 53, TCP 53
+  - DHCP (Dynamic Host Configuration Protocol): UDP 67 (Server), UDP 68 (Client)
+  - TFTP (Trivial File Transfer Protocol): UDP 69
+  - HTTP (Hypertext Transfer Protocol): TCP 80
+  - NTP (Network Time Protocol): UDP 123
+  - SNMP (Simple Network Management Protocol): UDP 161 (Queries), UDP 162 (Traps)
+  - HTTPS (Hypertext Transfer Protocol Secure): TCP 443
+  - Syslog: UDP 514
+
+### CONSOLE PORTS AND VTY
+- Make sure to make a user first ( User [user] password [password]
