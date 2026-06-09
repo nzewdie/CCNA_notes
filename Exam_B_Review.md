@@ -62,9 +62,11 @@
 
 - The 3 SDN Architecture Planes:
   - Application Plane
-    - Northbound API 
+     Northbound API
+    * Uses JSON/XML ::: REST API
   - Controller Plane
-    - Southbound API 
+     Southbound API
+    * Uses YAML(JSON/XML) ::: OpenFlow or NetCONF
   - Data Plane   
 
 
