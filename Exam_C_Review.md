@@ -29,7 +29,9 @@
 
 - Passwords :
   - <img width="660" height="461" alt="Screenshot 2026-05-24 at 8 52 17 AM" src="https://github.com/user-attachments/assets/5345c934-abba-410c-bd01-4c8e1ba8f622" />
-
+  - The number 5 is an execution parameter that tells the router: "The text following this number is already an MD5 hash, so do not try to hash it again."Entering a plain-text password after the number 5 will cause login failures, as the router will treat your plain text as the target hash.
+ 
+  
 - NGFW & NGIPS ( Firewalls and network security)
   - NGFW (Next Generation Firewall) inspects not only layer 3 and 4, but also layer 7 ( the application layer).
   - NGIPS (Next Generation Intrusion Prevention System) inspects the internal network. It blocks traffic based on applications and user behavior.
