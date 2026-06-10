@@ -215,3 +215,10 @@ Answers/FYI's:
   - Duration/ID(2 bytes): Depending on the message type, this field can indicate:
     - the time (in microseconds) the channel will be dedicated for transmissoin of the frame.
     - and identifier for the associaion (connection)
+# Exam A pt3.
+- Spanning Tree Port Roles
+  - Root Port (RP): The single port on a non-root switch with the lowest cumulative path cost to reach the Root Bridge; remains in a Forwarding state.
+  
+  - Designated Port (DP): The port on a network segment closest to the Root Bridge; selected to forward traffic for that specific link.
+
+  - Alternate Port (AP): A blocked backup port on a non-root switch that prevents loops while standing by to forward traffic if the primary path fails.
