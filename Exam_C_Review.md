@@ -50,6 +50,7 @@
     - 3xx redirectoin: further action needs to be taken in order to complete the request (ex. URI was moved somewhere else)
       - 301 moved permanently 
     - 4xx client error: the request contains bad syntax of cannot be fulfilled
+      - 401 Wrong Password: Clinet sumbittend the wrong password 
       - 403 unauthorized : means the client must authenticate to get a response
       - 404 not found : means the requested resouce was not found 
     - 5xx server error: the server failed to fulfill an apparently valid request
