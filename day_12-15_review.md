@@ -28,7 +28,8 @@
       - .0 can be one router , .1 can be the other
   - Class C CIDR Notatoin ex.
   - 
- Dotted Decimal | CIDR Notation | number of subnets networks available ( number of "available" hosts) | 
+ Dotted Decimal | CIDR Notation | number of subnets networks available ( number of "available" hosts) |
+ 
     - 255.255.255.128  | /25  |  2    | 256 - 128 = 128(126)
     - 255.255.255.192  | /26  |  4    | 256 - 192 = 64(62)
     - 255.255.255.224  | /27  |  8    | 256 - 224 = 32(30)
